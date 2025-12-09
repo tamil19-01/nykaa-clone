@@ -1,0 +1,46 @@
+:root {
+  --topbar-h: 44px;
+  --mar-left: 260px;
+  --action-icon-size:18px;
+  --actions-right:18px;
+  --sep-color: rgba(0,0,0,0.12);
+  --sep-h: 20px;
+}
+
+.top-banner{
+  width:100%;
+  height:var(--topbar-h);
+  background-image: url("/common-strip.jpg");
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-left:20px;
+  padding-right:var(--actions-right);
+  box-sizing:border-box;
+  user-select:none;
+}
+
+/* Left marquee wrapper — maintains left alignment */
+.marquee-wrap{ display:flex; align-items:center; flex:1 1 auto; min-width:0; padding-left:var(--mar-left); }
+.vertical-marquee{ display:flex; flex-direction:column; gap:8px; align-items:flex-start; animation:slideUp 9s linear infinite; }
+.marquee-item{ font-size:15px; font-weight:600; color:#000; white-space:nowrap; transition:color .18s; }
+.top-banner:hover .marquee-item{ color:#fff; }
+
+/* Right action group */
+.topbar-actions{ display:flex; align-items:center; gap:12px; flex:0 0 auto; }
+.action-item{ display:inline-flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; cursor:pointer; }
+.action-icon{ width:var(--action-icon-size); height:var(--action-icon-size); object-fit:contain; }
+.action-label{ font-size:14px; font-weight:500; color:rgba(0,0,0,0.92); }
+.action-sep{ width:1px; height:var(--sep-h); background:var(--sep-color); margin:0 6px; }
+
+/* responsive */
+@media (max-width:1200px){
+  .marquee-wrap{ padding-left:200px; }
+}
+@media (max-width:520px){
+  .action-label{ display:none }
+  .action-sep{ display:none }
+}
+@keyframes slideUp{0%{transform:translateY(100%)}100%{transform:translateY(-100%)}}

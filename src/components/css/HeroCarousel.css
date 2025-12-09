@@ -1,0 +1,46 @@
+:root{
+  --hero-max-width:1500px;
+  --hero-gap:10px;
+  --hero-h-desktop:500px;
+  --hero-h-md:400px;
+  --hero-h-sm:260px;
+}
+
+/* container */
+.hero-section{ width:100%; margin:20px 0 28px; padding:0; }
+.hero-inner{ max-width:var(--hero-max-width); margin:0 auto; padding:0 var(--page-pad); }
+
+/* scroll row */
+.hero-scroll{ display:flex; gap:var(--hero-gap); overflow-x:auto; scroll-snap-type:x mandatory; scroll-behavior:smooth; padding-bottom:6px; margin:0; }
+.hero-scroll::-webkit-scrollbar{ display:none }
+
+/* slide sizing */
+.hero-slide{
+  flex: 0 0 calc((100% - (2 * var(--hero-gap))) / 3);
+  height:var(--hero-h-desktop);
+  border-radius:10px;
+  background-size:cover;
+  background-position:center;
+  position:relative;
+  scroll-snap-align:start;
+  overflow:hidden;
+  box-shadow: 0 18px 40px rgba(11,12,14,0.10);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.hero-slide:hover{ transform:translateY(-6px); box-shadow: 0 24px 48px rgba(11,12,14,0.14) }
+
+/* overlay & CTA */
+.slide-overlay{ position:absolute; left:22px; bottom:22px; padding:10px 12px; max-width:64%; border-radius:8px; color:#fff; background:linear-gradient(180deg, rgba(0,0,0,0) 8%, rgba(0,0,0,0.62) 100%); }
+.slide-title{ margin:0; font-size:22px; font-weight:700; line-height:1.02; }
+.slide-sub{ margin:6px 0 10px; font-size:15px; color:rgba(255,255,255,0.96) }
+.hero-cta{ background:#fff; color:var(--pink-500); padding:12px 18px; border-radius:999px; font-weight:800; font-size:14.5px; box-shadow: 0 8px 22px rgba(255,43,140,0.08) }
+
+/* nav buttons overlapping edges */
+.scroll-btn{ position:absolute; top:50%; transform:translateY(-50%); width:64px; height:64px; border-radius:50%; background:#fff; border:none; box-shadow:0 18px 40px rgba(0,0,0,0.14); font-size:28px; cursor:pointer; z-index:48; display:flex; align-items:center; justify-content:center; }
+.scroll-btn.left{ left: calc((100% - var(--hero-max-width)) / 2 - 8px) }
+.scroll-btn.right{ right: calc((100% - var(--hero-max-width)) / 2 - 8px) }
+@media (max-width:1400px){ .scroll-btn.left{ left:8px } .scroll-btn.right{ right:8px } }
+
+/* responsive */
+@media (max-width:1024px){ .hero-slide{ flex:0 0 calc((100% - var(--hero-gap))/2); height:var(--hero-h-md) } }
+@media (max-width:640px){ .hero-slide{ flex:0 0 88%; height:var(--hero-h-sm); border-radius:10px } .scroll-btn{ display:none } }

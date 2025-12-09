@@ -1,0 +1,25 @@
+.category-nav{
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  background: #fff;
+}
+.category-inner{
+  max-width:1200px;
+  margin:0 auto;
+  padding:8px 16px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.cat-item{
+  border:0;
+  background:transparent;
+  padding:8px 10px;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:14px;
+}
+.cat-item.offers{
+  background: linear-gradient(90deg,#ff77b3,#ff3b8f);
+  color:white;
+  padding:8px 12px;
+}
