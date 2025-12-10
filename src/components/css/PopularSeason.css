@@ -1,0 +1,139 @@
+/* PopularSeason.css - with reveal animation and smooth transitions */
+
+/* Variables */
+:root {
+  --popular-gap: 20px;
+  --popular-card-w: 230px;
+  --popular-card-h: 260px;
+  --popular-radius: 12px;
+  --popular-tag-bg: rgba(255,255,255,0.92);
+  --popular-shadow: 0 10px 28px rgba(12,12,14,0.06);
+  --popular-arrow-size: 52px;
+  --popular-arrow-offset: -8px;
+  --popular-transition: 420ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* section wrapper */
+.popular-section { width:100%; padding: 28px 0 36px; background: transparent; }
+.popular-inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; }
+
+/* title */
+.popular-title { font-size: 28px; font-weight: 700; margin: 0 0 18px; color: #0f2137; }
+
+/* scroll wrapper positioning */
+.popular-row-wrap { position: relative; }
+
+
+/* Reduce vertical padding for Popular section */
+.popular-section {
+  padding-top: 20px !important;
+  padding-bottom: 20px !important;
+}
+
+/* Reduce spacing beneath the title */
+.popular-section-title {
+  margin-bottom: 14px !important;
+}
+
+/* Reduce bottom margin below the scroll container */
+.popular-scroll-wrapper {
+  margin-bottom: 12px !important;
+}
+
+/* horizontal scroll */
+.popular-scroll {
+  display: flex;
+  gap: var(--popular-gap);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+  scroll-behavior: smooth;
+}
+.popular-scroll::-webkit-scrollbar { display: none; }
+
+/* card */
+.popular-card {
+  flex: 0 0 var(--popular-card-w);
+  scroll-snap-align: start;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  min-width: var(--popular-card-w);
+
+  /* initial hidden state (for newly revealed items) */
+  opacity: 1;
+  transform: translateY(0px);
+  transition: opacity var(--popular-transition), transform var(--popular-transition);
+}
+
+/* when we are still in initial mode (only first 6), give subtle slide on those first items */
+.popular-card.initial {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* when list has been revealed (added items), animate reveal */
+.popular-card.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* for items that are just added they will appear with a short delay via javascript render timing */
+/* (the component waits a moment before scrolling so CSS transition will run) */
+
+.card-media { position: relative; border-radius: 12px; overflow: hidden; box-shadow: var(--popular-shadow); }
+.card-img { display:block; width:100%; height: var(--popular-card-h); object-fit: cover; }
+.card-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 18px;
+  background: var(--popular-tag-bg);
+  color: #222;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 13px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* caption below */
+.card-caption { padding-left: 2px; }
+.card-title { font-size: 20px; font-weight: 700; color:#102233; margin-bottom:4px; }
+.card-sub { font-size: 15px; color:#44566a; font-weight:600; }
+
+/* arrows */
+.popular-arrow {
+  position: absolute;
+  top: calc(50% + 10px);
+  transform: translateY(-50%);
+  width: var(--popular-arrow-size);
+  height: var(--popular-arrow-size);
+  border-radius: 50%;
+  border: none;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.12);
+  display:flex; align-items:center; justify-content:center;
+  font-size: 26px; cursor:pointer; z-index: 30;
+  opacity: 0; pointer-events: none; transition: opacity .16s ease, transform .12s ease;
+}
+.popular-arrow.left { left: var(--popular-arrow-offset); }
+.popular-arrow.right { right: var(--popular-arrow-offset); }
+.popular-arrow.visible { opacity: 1; pointer-events: auto; transform: translateY(-50%) scale(1); }
+.popular-arrow.hidden { opacity: 0; pointer-events: none; transform: translateY(-50%) scale(.98); }
+
+/* responsive: change card width / counts */
+@media (max-width: 1300px) {
+  :root { --popular-card-w: 210px; --popular-card-h: 240px; }
+}
+@media (max-width: 1024px) {
+  :root { --popular-card-w: 190px; --popular-card-h: 220px; }
+}
+@media (max-width: 720px) {
+  :root { --popular-card-w: 160px; --popular-card-h: 180px; }
+  .card-title { font-size: 16px; }
+  .card-sub { font-size: 13px; }
+  .popular-arrow { display: none; } /* hide arrows on small screens */
+}
+@media (max-width: 420px) {
+  .popular-card { min-width: 86%; flex: 0 0 86%; }
+}

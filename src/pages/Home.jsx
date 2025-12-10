@@ -1,11 +1,22 @@
+// src/pages/Home.jsx
 import React from "react";
-import { Link } from "react-router";
+import HeroCarousel from "../components/HeroCarousel";
+import PromoBanner from "../components/PromoBanner";
+import SpotlightSection from "../components/SpotlightSection";
+import LuxeGrid from "./components/LuxeGrid";
+import PopularSeason from "./components/PopularSeason";
 
-export default function Home(){
+/* inside Home or appropriate component, place below SpotlightSection */
+
+export default function Home() {
   return (
-    <div style={{ padding: 20 }}>
-      <h1>Nykaa Clone Home</h1>
-      <p><Link to="/products">Shop all products</Link></p>
-    </div>
+    <>
+      <HeroCarousel />
+      <PromoBanner />
+      <SpotlightSection />
+      <LuxeGrid />
+      <PopularSeason />
+
+    </>
   );
 }

@@ -1,8 +1,13 @@
-:root{
-  --site-max-width: 1500px;
-  --page-pad: 20px;
-  --pink-500: #ff2b8c;
-  --muted: #6b6b6b;
+/* GLOBAL spotlight variables */
+:root {
+  --spot-max-width: 1400px;
+  --spot-pad-x: 24px;
+  --spot-gap: 28px;
+  --spot-count: 3;
+  --spot-card-h: 340px;
+  --spot-radius: 14px;
+  --spot-shadow: 0 16px 36px rgba(11,12,14,0.10);
+  --spot-arrow-offset-x: -8px;
 }
 
 /* Reset */

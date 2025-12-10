@@ -1,0 +1,140 @@
+/* CategoryTiles.css - tune variables below to adjust look */
+:root {
+  --tiles-max-width: 1400px;
+  --tiles-pad-x: 24px;
+  --tiles-gap: 18px;
+  --tiles-card-size: 120px; /* square tile image size */
+  --tiles-radius: 18px; /* rounded square radius */
+  --tiles-caption-size: 14px;
+  --tiles-caption-color: #102233;
+  --tiles-shadow: 0 8px 22px rgba(12, 12, 14, 0.06);
+  --tiles-arrow-size: 36px;
+  --tiles-arrow-bg: rgba(255, 255, 255, 0.95);
+}
+
+/* Section wrapper */
+.category-tiles-section {
+  padding: 14px 0 !important; /* was ~28px */
+}
+
+.category-tiles-inner {
+  max-width: var(--tiles-max-width);
+  margin: 0 auto;
+  padding: 0 var(--tiles-pad-x);
+}
+
+/* Title */
+.category-tiles-title {
+  font-size: 26px;
+  font-weight: 800;
+  margin: 0 0 18px;
+  color: #0f2137;
+}
+
+/* Horizontal scroll row */
+.tiles-row-wrap {
+  position: relative;
+}
+.tiles-scroll {
+  display: flex;
+  gap: var(--tiles-gap);
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+.tiles-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* Card */
+.tiles-card {
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: calc(var(--tiles-card-size) + 18px); /* allow room for label */
+  text-decoration: none;
+  color: inherit;
+  outline: none;
+}
+.tiles-card:focus {
+  box-shadow: 0 6px 20px rgba(16, 34, 51, 0.08);
+  border-radius: 8px;
+}
+
+/* media box */
+.tiles-media {
+  width: var(--tiles-card-size);
+  height: var(--tiles-card-size);
+  border-radius: var(--tiles-radius);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--tiles-shadow);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02)
+  );
+  transition: transform 220ms cubic-bezier(0.2, 0.9, 0.2, 1), box-shadow 220ms;
+}
+.tiles-card:hover .tiles-media,
+.tiles-card:focus .tiles-media {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(11, 12, 14, 0.12);
+}
+
+/* image */
+.tiles-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* label below tile */
+.tiles-label {
+  font-size: var(--tiles-caption-size);
+  color: var(--tiles-caption-color);
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (min-width: 1400px) {
+  :root {
+    --tiles-card-size: 140px;
+    --tiles-gap: 22px;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --tiles-card-size: 110px;
+    --tiles-gap: 16px;
+  }
+  .category-tiles-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .tiles-scroll {
+    gap: 12px;
+    padding-left: 6px;
+  }
+  .tiles-card {
+    min-width: 46%;
+  } /* show two cards per row on very small screens */
+  :root {
+    --tiles-card-size: 120px;
+  }
+  .tiles-label {
+    font-size: 13px;
+  }
+}
