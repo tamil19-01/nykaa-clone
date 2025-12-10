@@ -1,11 +1,13 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updateQty, remove } from "../features/cart/cartSlice";
+import { useNavigate } from "react-router"; // <- FIXED: react-router-dom
 import "./css/CartPage.css";
 
 export default function CartPage() {
-  const cart = useSelector((s) => s.cart.items);
+  const cart = useSelector((s) => s.cart.items || []);
   const dispatch = useDispatch();
+  const navigate = useNavigate(); // create navigate here
 
   // Use the imported action creators
   const handleQtyChange = (id, qty) => {
@@ -78,7 +80,13 @@ export default function CartPage() {
               <span>Total:</span> <b>₹{subtotal}</b>
             </p>
 
-            <button className="checkout-btn">Proceed to Checkout</button>
+            <button
+              className="checkout-btn"
+              onClick={() => navigate("/checkout")}
+              type="button"
+            >
+              Proceed to Checkout
+            </button>
           </div>
         </div>
       )}

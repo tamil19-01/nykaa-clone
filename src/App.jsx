@@ -1,18 +1,24 @@
+// src/App.jsx
 import React from "react";
-import { Routes, Route } from "react-router";
+import { Routes, Route } from "react-router"; // <- use react-router-dom
 
 import Topbar from "./components/Topbar";
 import Header from "./components/Header";
 import CategoryNav from "./components/CategoryNav";
 import HeroCarousel from "./components/HeroCarousel";
 import PromoBanner from "./components/PromoBanner";
-import SpotlightSection from "./components/SpotlightSection"; // <-- this must match the file name exactly
+import SpotlightSection from "./components/SpotlightSection";
 import LuxeGrid from "./components/LuxeGrid";
 import PopularSeason from "./components/PopularSeason";
 import CategoryTiles from "./components/CategoryTiles";
 import CartPage from "./pages/CartPage";
-import ProductDetail from "./pages/ProductDetails";
+import ProductDetail from "./pages/ProductDetails";         // <- corrected path/name
 import ProductListing from "./pages/ProductListing";
+import CheckoutPage from "./pages/CheckoutPage";          // <- import added
+import PaymentPage from "./pages/PaymentPage";
+import LoginPage from "./pages/LoginPage";
+import AdminPanel from "./pages/AdminPanel";
+import RequireAuth from "./components/RequireAuth";         // <- optional: enable if implemented
 import Footer from "./components/Footer";
 
 /* Home Page */
@@ -20,25 +26,14 @@ function Home() {
   return (
     <>
       <HeroCarousel />
-
-      {/* PROMO BANNER HERE */}
       <PromoBanner />
-
-      {/* SPOTLIGHT SECTION HERE */}
       <SpotlightSection />
-
-      {/* LUXE GRID HERE */}
       <LuxeGrid />
-
       <PopularSeason />
-
       <CategoryTiles />
     </>
   );
 }
-
-function Products() { return <div style={{padding:20}}>Products page placeholder</div>; }
-function Cart() { return <div style={{padding:20}}>Cart page placeholder</div>; }
 
 export default function App() {
   return (
@@ -49,9 +44,25 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/login" element={<LoginPage />} />
+
+        <Route
+          path="/admin"
+          element={
+            <RequireAuth requireAdmin={true}>
+              <AdminPanel />
+            </RequireAuth>
+          }
+        />
+
         <Route path="/products" element={<ProductListing />} />
         <Route path="/product/:id" element={<ProductDetail />} />
         <Route path="/cart" element={<CartPage />} />
+        <Route path="/checkout" element={<CheckoutPage />} />
+        <Route path="/payment" element={<PaymentPage />} />
+
+        {/* optional order success page */}
+        <Route path="/order-success" element={<OrderSuccess />} />
       </Routes>
 
       <Footer />

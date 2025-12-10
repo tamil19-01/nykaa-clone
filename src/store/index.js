@@ -1,14 +1,10 @@
-import { configureStore } from "@reduxjs/toolkit";
-import cartReducer from "../features/cart/cartSlice";
-import wishlistReducer from "../features/wishlist/wishlistSlice";
-import productsReducer from "../features/products/productsSlice"; // <-- new
+import authReducer from "../features/auth/authSlice";
 
 export const store = configureStore({
   reducer: {
     cart: cartReducer,
     wishlist: wishlistReducer,
-    products: productsReducer, // <-- added
+    products: productsReducer,
+    auth: authReducer, // <-- add
   },
 });
-
-export default store;

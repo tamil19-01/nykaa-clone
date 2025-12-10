@@ -36,13 +36,25 @@ export const fetchProductById = createAsyncThunk(
 const productsSlice = createSlice({
   name: "products",
   initialState: {
-    list: [],           // array of products
-    byId: {},           // keyed cache { [id]: product }
-    status: "idle",     // 'idle' | 'loading' | 'succeeded' | 'failed'
+    list: [], // array of products
+    byId: {}, // keyed cache { [id]: product }
+    status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
     error: null,
   },
   reducers: {
-    /* optional local reducers */
+    // inside createSlice(..., reducers: { ... })
+    reducers: {
+      addLocal: (state, action) => {
+        const p = action.payload;
+        state.list.unshift(p);
+        state.byId[p.id] = p;
+      },
+      removeLocal: (state, action) => {
+        const id = action.payload;
+        state.list = state.list.filter((x) => x.id !== id);
+        delete state.byId[id];
+      },
+    },
   },
   extraReducers: (builder) => {
     builder

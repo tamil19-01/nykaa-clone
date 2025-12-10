@@ -1,6 +1,18 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { clearCart } from "../features/cart/cartSlice";
+// inside CheckoutPage component
+import { useNavigate } from "react-router";
+const navigate = useNavigate();
+
+const goToPayment = () => {
+  // you may validate shipping fields here
+  navigate("/payment");
+};
+
+// ... in JSX
+<button className="pay-now" onClick={goToPayment}>Proceed to Payment</button>
+
 
 export default function CheckoutPage() {
   const items = useSelector(s => s.cart.items || []);
