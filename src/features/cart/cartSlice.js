@@ -1,34 +1,56 @@
+// src/features/cart/cartSlice.js
 import { createSlice } from "@reduxjs/toolkit";
 
-const initialState = { items: JSON.parse(localStorage.getItem("cart")||"[]") };
+const STORAGE_KEY = "nykaa_clone_cart_v1";
+
+const load = () => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : { items: [] };
+  } catch {
+    return { items: [] };
+  }
+};
+
+const save = (state) => {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {}
+};
+
+const initialState = load();
 
 const cartSlice = createSlice({
   name: "cart",
   initialState,
   reducers: {
-    addToCart(state, action) {
-      const prod = action.payload;
-      const exists = state.items.find(i => i.id === prod.id);
-      if (exists) exists.qty += 1;
-      else state.items.push({ ...prod, qty: 1 });
-      localStorage.setItem("cart", JSON.stringify(state.items));
-    },
-    removeFromCart(state, action) {
-      state.items = state.items.filter(i => i.id !== action.payload);
-      localStorage.setItem("cart", JSON.stringify(state.items));
+    add(state, action) {
+      const item = action.payload;
+      const existing = state.items.find((i) => i.id === item.id);
+      if (existing) {
+        existing.qty = Math.min(existing.qty + (item.qty || 1), 99);
+      } else {
+        state.items.push({ ...item, qty: item.qty || 1 });
+      }
+      save(state);
     },
     updateQty(state, action) {
       const { id, qty } = action.payload;
-      const item = state.items.find(i => i.id === id);
-      if (item) item.qty = qty;
-      localStorage.setItem("cart", JSON.stringify(state.items));
+      const it = state.items.find((i) => i.id === id);
+      if (it) it.qty = qty;
+      save(state);
     },
-    clearCart(state) {
+    remove(state, action) {
+      const id = action.payload;
+      state.items = state.items.filter((i) => i.id !== id);
+      save(state);
+    },
+    clear(state) {
       state.items = [];
-      localStorage.setItem("cart", JSON.stringify(state.items));
+      save(state);
     },
   },
 });
 
-export const { addToCart, removeFromCart, updateQty, clearCart } = cartSlice.actions;
+export const { add, updateQty, remove, clear } = cartSlice.actions;
 export default cartSlice.reducer;

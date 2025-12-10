@@ -10,6 +10,9 @@ import SpotlightSection from "./components/SpotlightSection"; // <-- this must m
 import LuxeGrid from "./components/LuxeGrid";
 import PopularSeason from "./components/PopularSeason";
 import CategoryTiles from "./components/CategoryTiles";
+import CartPage from "./pages/CartPage";
+import ProductDetail from "./pages/ProductDetails";
+import ProductListing from "./pages/ProductListing";
 import Footer from "./components/Footer";
 
 /* Home Page */
@@ -46,8 +49,9 @@ export default function App() {
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/products" element={<Products />} />
-        <Route path="/cart" element={<Cart />} />
+        <Route path="/products" element={<ProductListing />} />
+        <Route path="/product/:id" element={<ProductDetail />} />
+        <Route path="/cart" element={<CartPage />} />
       </Routes>
 
       <Footer />

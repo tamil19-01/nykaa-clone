@@ -1,35 +1,87 @@
 import React from "react";
-import { useSelector, useDispatch } from "react-redux";
-import { updateQty, removeFromCart } from "../features/cart/cartSlice";
-import { Link } from "react-router";
+import { useDispatch, useSelector } from "react-redux";
+import { updateQty, remove } from "../features/cart/cartSlice";
+import "./css/CartPage.css";
 
 export default function CartPage() {
-  const items = useSelector(s => s.cart.items || []);
+  const cart = useSelector((s) => s.cart.items);
   const dispatch = useDispatch();
-  const total = items.reduce((t,i) => t + (i.price||0) * (i.qty||1), 0);
 
-  if (items.length === 0) return <div style={{ padding: 20 }}>Cart is empty. <Link to="/products">Shop now</Link></div>;
+  // Use the imported action creators
+  const handleQtyChange = (id, qty) => {
+    dispatch(updateQty({ id, qty }));
+  };
+
+  const handleRemove = (id) => {
+    dispatch(remove(id));
+  };
+
+  const subtotal = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
 
   return (
-    <div style={{ padding: 20 }}>
-      <h2>Your cart</h2>
-      {items.map(item => (
-        <div key={item.id} style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: 12 }}>
-          <img src={item.image} alt={item.name} style={{ width: 72, height: 72, objectFit: "cover" }} />
-          <div style={{ flex: 1 }}>
-            <div>{item.name}</div>
-            <div>₹{item.price}</div>
+    <div className="cart-page container">
+      <h2 className="cart-title">My Cart</h2>
+
+      {cart.length === 0 ? (
+        <div className="cart-empty">Your cart is empty.</div>
+      ) : (
+        <div className="cart-layout">
+          {/* LEFT */}
+          <div className="cart-items">
+            {cart.map((item) => (
+              <div className="cart-item" key={item.id}>
+                <img src={item.img} alt={item.title} className="cart-thumb" />
+
+                <div className="cart-info">
+                  <p className="cart-name">{item.title}</p>
+                  <p className="cart-price">₹{item.price}</p>
+
+                  <div className="cart-actions">
+                    <select
+                      value={item.qty}
+                      onChange={(e) =>
+                        handleQtyChange(item.id, Number(e.target.value))
+                      }
+                    >
+                      {[1, 2, 3, 4, 5].map((q) => (
+                        <option key={q} value={q}>
+                          {q}
+                        </option>
+                      ))}
+                    </select>
+
+                    <button
+                      className="remove-btn"
+                      onClick={() => handleRemove(item.id)}
+                    >
+                      Remove
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
-          <input type="number" value={item.qty} min={1}
-                 onChange={(e)=>dispatch(updateQty({ id: item.id, qty: Number(e.target.value) }))}
-                 style={{ width: 64 }} />
-          <button onClick={()=>dispatch(removeFromCart(item.id))}>Remove</button>
+
+          {/* RIGHT */}
+          <div className="cart-summary">
+            <h3>Summary</h3>
+
+            <p className="summary-row">
+              <span>Subtotal:</span> <b>₹{subtotal}</b>
+            </p>
+
+            <p className="summary-row">
+              <span>Shipping:</span> <b>Free</b>
+            </p>
+
+            <p className="summary-total">
+              <span>Total:</span> <b>₹{subtotal}</b>
+            </p>
+
+            <button className="checkout-btn">Proceed to Checkout</button>
+          </div>
         </div>
-      ))}
-      <div style={{ marginTop: 20 }}>
-        <strong>Subtotal: ₹{total}</strong>
-        <div style={{ marginTop: 8 }}><Link to="/checkout"><button>Proceed to Checkout</button></Link></div>
-      </div>
+      )}
     </div>
   );
 }
