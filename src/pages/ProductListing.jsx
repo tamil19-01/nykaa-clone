@@ -2,7 +2,7 @@
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/products/productsSlice";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 import "./css/ProductListing.css";
 
 export default function ProductListing() {

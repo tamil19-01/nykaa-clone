@@ -1,7 +1,7 @@
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { updateQty, removeFromCart } from "../features/cart/cartSlice";
-import { Link } from "react-router";
+import { Link } from "react-router-dom";
 
 export default function CartPage(){
   const items = useSelector(s => s.cart.items);

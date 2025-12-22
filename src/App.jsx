@@ -1,6 +1,6 @@
 // src/App.jsx
 import React from "react";
-import { Routes, Route } from "react-router"; // <- use react-router-dom
+import { Routes, Route, Link, useNavigate, useParams, Navigate } from "react-router-dom";
 
 import Topbar from "./components/Topbar";
 import Header from "./components/Header";
@@ -16,6 +16,7 @@ import ProductDetail from "./pages/ProductDetails";         // <- corrected path
 import ProductListing from "./pages/ProductListing";
 import CheckoutPage from "./pages/CheckoutPage";          // <- import added
 import PaymentPage from "./pages/PaymentPage";
+import OrderSuccess from "./pages/OrderSuccess";
 import LoginPage from "./pages/LoginPage";
 import AdminPanel from "./pages/AdminPanel";
 import RequireAuth from "./components/RequireAuth";         // <- optional: enable if implemented

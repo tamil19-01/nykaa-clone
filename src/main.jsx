@@ -2,7 +2,7 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
 import { Provider } from "react-redux";
-import { BrowserRouter } from "react-router";           // <- correct package
+import { BrowserRouter } from "react-router-dom";           // <- correct package
 import App from "./App";
 // Adjust this import if your store file lives elsewhere.
 // Common locations: "./store" or "./app/store"

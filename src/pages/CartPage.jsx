@@ -1,7 +1,7 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { updateQty, remove } from "../features/cart/cartSlice";
-import { useNavigate } from "react-router"; // <- FIXED: react-router-dom
+import { useNavigate } from "react-router-dom"; // <- FIXED: react-router-dom-dom
 import "./css/CartPage.css";
 
 export default function CartPage() {

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 import { clear } from "../features/cart/cartSlice";
-import { useNavigate } from "react-router";
+import { useNavigate } from "react-router-dom";
 import "./css/PaymentPage.css";
 
 export default function PaymentPage() {
