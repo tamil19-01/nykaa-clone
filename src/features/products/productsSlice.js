@@ -1,11 +1,13 @@
-// src/features/products/productsSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 
 /*
   Uses Fake Store API: https://fakestoreapi.com
 */
 
-/* Thunks */
+/* =======================
+   Thunks
+======================= */
+
 export const fetchProducts = createAsyncThunk(
   "products/fetchList",
   async (_, { rejectWithValue }) => {
@@ -32,30 +34,35 @@ export const fetchProductById = createAsyncThunk(
   }
 );
 
-/* Slice */
+
+/* =======================
+   Slice
+======================= */
+
 const productsSlice = createSlice({
   name: "products",
   initialState: {
-    list: [], // array of products
-    byId: {}, // keyed cache { [id]: product }
-    status: "idle", // 'idle' | 'loading' | 'succeeded' | 'failed'
+    list: [],
+    byId: {},
+    status: "idle", // idle | loading | succeeded | failed
     error: null,
   },
+
+  // ✅ CORRECT reducers placement
   reducers: {
-    // inside createSlice(..., reducers: { ... })
-    reducers: {
-      addLocal: (state, action) => {
-        const p = action.payload;
-        state.list.unshift(p);
-        state.byId[p.id] = p;
-      },
-      removeLocal: (state, action) => {
-        const id = action.payload;
-        state.list = state.list.filter((x) => x.id !== id);
-        delete state.byId[id];
-      },
+    addLocal: (state, action) => {
+      const p = action.payload;
+      state.list.unshift(p);
+      state.byId[p.id] = p;
+    },
+
+    removeLocal: (state, action) => {
+      const id = action.payload;
+      state.list = state.list.filter((x) => x.id !== id);
+      delete state.byId[id];
     },
   },
+
   extraReducers: (builder) => {
     builder
       // fetchProducts
@@ -66,8 +73,9 @@ const productsSlice = createSlice({
       .addCase(fetchProducts.fulfilled, (state, action) => {
         state.status = "succeeded";
         state.list = action.payload;
-        // cache by id
-        action.payload.forEach((p) => (state.byId[p.id] = p));
+        action.payload.forEach((p) => {
+          state.byId[p.id] = p;
+        });
       })
       .addCase(fetchProducts.rejected, (state, action) => {
         state.status = "failed";
@@ -75,14 +83,12 @@ const productsSlice = createSlice({
       })
 
       // fetchProductById
-      .addCase(fetchProductById.pending, (state) => {
-        state.error = null;
-      })
       .addCase(fetchProductById.fulfilled, (state, action) => {
         const p = action.payload;
         state.byId[p.id] = p;
-        // ensure item in list (optional)
-        if (!state.list.find((x) => x.id === p.id)) state.list.push(p);
+        if (!state.list.find((x) => x.id === p.id)) {
+          state.list.push(p);
+        }
       })
       .addCase(fetchProductById.rejected, (state, action) => {
         state.error = action.payload || action.error.message;
@@ -90,4 +96,9 @@ const productsSlice = createSlice({
   },
 });
 
+/* =======================
+   Exports
+======================= */
+
+export const { addLocal, removeLocal } = productsSlice.actions;
 export default productsSlice.reducer;

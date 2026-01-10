@@ -1,13 +1,19 @@
 import React, { useRef } from "react";
 import "./css/HeroCarousel.css";
+import hero1 from "../assets/hero-1.jpg";
+import hero2 from "../assets/hero-2.jpg";
+import hero3 from "../assets/hero-3.jpg";
+import hero4 from "../assets/hero-4.jpg";
+import hero5 from "../assets/hero-5.jpg";
+import hero6 from "../assets/hero-6.jpg";
 
 const SLIDES = [
-  { id: 1, image: "/src/assets/hero-1.jpg", },
-  { id: 2, image: "/src/assets/hero-2.jpg", },
-  { id: 3, image: "/src/assets/hero-3.jpg", },
-  { id: 4, image: "/src/assets/hero-4.jpg", },
-  { id: 5, image: "/src/assets/hero-5.jpg", },
-  { id: 6, image: "/src/assets/hero-6.jpg",  }
+  { id: 1, image: hero1, },
+  { id: 2, image: hero2, },
+  { id: 3, image: hero3, },
+  { id: 4, image: hero4, },
+  { id: 5, image: hero5, },
+  { id: 6, image: hero6,  }
 ];
 
 export default function HeroCarousel() {

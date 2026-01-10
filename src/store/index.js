@@ -1,6 +1,4 @@
-// src/store/index.js  (or src/store.js)
 import { configureStore } from "@reduxjs/toolkit";
-
 import cartReducer from "../features/cart/cartSlice";
 import productsReducer from "../features/products/productsSlice";
 import wishlistReducer from "../features/wishlist/wishlistSlice";

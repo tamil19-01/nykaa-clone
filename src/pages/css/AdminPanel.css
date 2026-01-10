@@ -1,9 +1,66 @@
-.admin { max-width:1100px; margin:20px auto; padding:0 20px; }
-.admin-add { display:flex; gap:8px; margin-bottom:12px; }
-.admin-add input{ padding:8px; border-radius:8px; border:1px solid #eef2f6; }
-.admin-add button{ padding:8px 12px; border-radius:8px; background:#111; color:#fff; border:none; cursor:pointer; }
-.ap-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-.ap-card { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 10px 30px rgba(12,12,14,0.04); }
-.ap-card img{ width:100%; height:160px; object-fit:cover; }
-.ap-body{ padding:8px; display:flex; flex-direction:column; gap:8px; }
-.ap-actions button{ padding:8px 12px; border-radius:8px; background:#fff; border:1px solid #eee; cursor:pointer; }
+.admin {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 20px;
+}
+.admin-add {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.admin-add input {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #eef2f6;
+}
+.admin-add button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+.ap-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.ap-card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(12, 12, 14, 0.04);
+}
+.ap-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+.ap-body {
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ap-actions button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  border: 1px solid #eee;
+  cursor: pointer;
+}
+.ap-actions .danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.admin-empty {
+  padding: 20px;
+  color: #64748b;
+}

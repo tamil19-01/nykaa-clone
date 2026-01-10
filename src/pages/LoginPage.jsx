@@ -21,6 +21,30 @@ export default function LoginPage() {
     navigate(from, { replace: true });
   };
 
+  const handleSubmit = (e) => {
+  e.preventDefault();
+
+  if (!email) {
+    alert("Enter email");
+    return;
+  }
+
+  const userData = {
+    email,
+    role: admin ? "admin" : "user",
+  };
+
+  dispatch(login(userData));
+
+  // ✅ ROLE-BASED REDIRECT
+  if (admin) {
+    navigate("/admin");
+  } else {
+    navigate("/");
+  }
+};
+
+
   return (
     <div className="login-page container">
       <form className="login-card" onSubmit={doLogin}>
