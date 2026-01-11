@@ -175,6 +175,37 @@ export default function ProductDetail() {
           </div>
         </div>
 
+        {/* Key Benefits */}
+        <div className="pd-benefits">
+          <h3>Key Benefits</h3>
+          <div className="benefits-grid">
+            <div className="benefit-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#fc2779" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>Dermatologically Tested</span>
+            </div>
+            <div className="benefit-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#fc2779" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>Suitable for All Skin Types</span>
+            </div>
+            <div className="benefit-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#fc2779" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>Cruelty Free</span>
+            </div>
+            <div className="benefit-item">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#fc2779" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+              <span>Paraben Free</span>
+            </div>
+          </div>
+        </div>
+
         {/* description */}
         <div className="pd-desc">
           <h3>Description</h3>
@@ -188,22 +219,112 @@ export default function ProductDetail() {
           )}
         </div>
 
-        {/* Details / specs area */}
-        <div className="pd-specs">
-          <h4>Details</h4>
-          <ul>
-            <li><b>Category:</b> {product.category}</li>
-            <li><b>Brand:</b> {product.brand || "—"}</li>
-            <li><b>SKU:</b> {product.id}</li>
-            <li><b>Ships from:</b> India</li>
-          </ul>
+        {/* How to Use */}
+        <div className="pd-how-to-use">
+          <h3>How to Use</h3>
+          <div className="usage-steps">
+            <div className="usage-step">
+              <div className="step-number">1</div>
+              <div className="step-content">
+                <h4>Cleanse</h4>
+                <p>Start with a clean, dry face</p>
+              </div>
+            </div>
+            <div className="usage-step">
+              <div className="step-number">2</div>
+              <div className="step-content">
+                <h4>Apply</h4>
+                <p>Take a small amount and gently massage onto your skin</p>
+              </div>
+            </div>
+            <div className="usage-step">
+              <div className="step-number">3</div>
+              <div className="step-content">
+                <h4>Wait</h4>
+                <p>Allow the product to absorb for best results</p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Reviews placeholder */}
+        {/* Details / specs area */}
+        <div className="pd-specs">
+          <h4>Product Details</h4>
+          <div className="specs-grid">
+            <div className="spec-item">
+              <span className="spec-label">Category</span>
+              <span className="spec-value">{product.category}</span>
+            </div>
+            <div className="spec-item">
+              <span className="spec-label">Brand</span>
+              <span className="spec-value">{product.brand || "Generic"}</span>
+            </div>
+            <div className="spec-item">
+              <span className="spec-label">Product Code</span>
+              <span className="spec-value">{product.id}</span>
+            </div>
+            <div className="spec-item">
+              <span className="spec-label">Country of Origin</span>
+              <span className="spec-value">India</span>
+            </div>
+            <div className="spec-item">
+              <span className="spec-label">Net Quantity</span>
+              <span className="spec-value">1 Unit</span>
+            </div>
+            <div className="spec-item">
+              <span className="spec-label">Expiry Date</span>
+              <span className="spec-value">24 Months from Manufacturing</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Reviews section */}
         <div className="pd-reviews">
-          <h4>Customer Reviews</h4>
+          <div className="reviews-header">
+            <h4>Customer Reviews</h4>
+            <div className="rating-summary">
+              <div className="overall-rating">
+                <span className="rating-number">{rating.toFixed(1)}</span>
+                <div className="rating-stars">
+                  {renderStars(rating)}
+                </div>
+                <span className="rating-count">{ratingCount} reviews</span>
+              </div>
+            </div>
+          </div>
+
           <div className="pd-review-list">
-            <div className="pd-review empty">No reviews available. Be the first to review this product.</div>
+            {ratingCount > 0 ? (
+              // Mock reviews based on rating
+              Array.from({ length: Math.min(3, ratingCount) }, (_, i) => (
+                <div key={i} className="pd-review">
+                  <div className="review-header">
+                    <div className="reviewer-info">
+                      <span className="reviewer-name">Customer {i + 1}</span>
+                      <div className="review-rating">
+                        {renderStars(Math.floor(Math.random() * 2) + rating - 0.5)}
+                      </div>
+                    </div>
+                    <span className="review-date">{Math.floor(Math.random() * 30) + 1} days ago</span>
+                  </div>
+                  <p className="review-text">
+                    {i === 0 ? "Great product! Exactly as described. Will definitely buy again." :
+                     i === 1 ? "Good quality and fast delivery. Very satisfied with the purchase." :
+                     "Excellent value for money. Highly recommended!"}
+                  </p>
+                </div>
+              ))
+            ) : (
+              <div className="pd-review empty">
+                <div className="empty-review-icon">
+                  <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 12H16M12 8V16M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="#ddd" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </div>
+                <p>No reviews yet. Be the first to review this product!</p>
+                <button className="btn primary">Write a Review</button>
+              </div>
+            )}
           </div>
         </div>
       </div>

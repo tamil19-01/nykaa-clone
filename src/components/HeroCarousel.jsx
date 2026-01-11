@@ -8,12 +8,48 @@ import hero5 from "../assets/hero-5.jpg";
 import hero6 from "../assets/hero-6.jpg";
 
 const SLIDES = [
-  { id: 1, image: hero1, },
-  { id: 2, image: hero2, },
-  { id: 3, image: hero3, },
-  { id: 4, image: hero4, },
-  { id: 5, image: hero5, },
-  { id: 6, image: hero6,  }
+  {
+    id: 1,
+    image: hero1,
+    title: "BEAUTY BONANZA",
+    subtitle: "Get Amazing Deals!",
+    cta: "Shop Now"
+  },
+  {
+    id: 2,
+    image: hero2,
+    title: "LUXE COLLECTION",
+    subtitle: "Premium Beauty Products",
+    cta: "Explore Luxe"
+  },
+  {
+    id: 3,
+    image: hero3,
+    title: "SKINCARE ESSENTIALS",
+    subtitle: "Glow From Within",
+    cta: "Discover More"
+  },
+  {
+    id: 4,
+    image: hero4,
+    title: "MAKEUP MAGIC",
+    subtitle: "Transform Your Look",
+    cta: "Shop Makeup"
+  },
+  {
+    id: 5,
+    image: hero5,
+    title: "HAIR CARE",
+    subtitle: "Healthy & Beautiful Hair",
+    cta: "Browse Hair"
+  },
+  {
+    id: 6,
+    image: hero6,
+    title: "FRAGRANCE WORLD",
+    subtitle: "Find Your Signature Scent",
+    cta: "Shop Perfumes"
+  }
 ];
 
 export default function HeroCarousel() {

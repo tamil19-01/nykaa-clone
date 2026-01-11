@@ -1,11 +1,133 @@
-/* src/components/PromoBanner.css */
+/* PromoBanner.css - Responsive design for desktop and mobile */
+:root {
+  --promo-margin: 22px 0;
+  --promo-margin-tablet: 18px 0;
+  --promo-margin-mobile: 16px 0;
+  --promo-border-radius: 18px;
+  --promo-border-radius-mobile: 12px;
+  --promo-max-width: 1400px;
+  --promo-max-width-mobile: 100%;
+  --promo-pad-x: 20px;
+  --promo-pad-x-mobile: 16px;
+}
+
+/* Promo Banner Container */
 .promo-banner {
   width: 100%;
-  margin: 22px 0;
+  margin: var(--promo-margin);
+  position: relative;
+  overflow: hidden;
 }
+
+.promo-inner {
+  max-width: var(--promo-max-width);
+  margin: 0 auto;
+  padding: 0 var(--promo-pad-x);
+}
+
 .promo-img {
   width: 100%;
   display: block;
-  border-radius: 18px;
+  border-radius: var(--promo-border-radius);
   object-fit: cover;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.promo-img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --promo-margin: var(--promo-margin-tablet);
+    --promo-pad-x: var(--promo-pad-x-mobile);
+  }
+
+  .promo-banner {
+    margin: var(--promo-margin-tablet);
+  }
+
+  .promo-inner {
+    padding: 0 var(--promo-pad-x-mobile);
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --promo-max-width: var(--promo-max-width-mobile);
+    --promo-margin: var(--promo-margin-mobile);
+    --promo-border-radius: var(--promo-border-radius-mobile);
+    --promo-pad-x: var(--promo-pad-x-mobile);
+  }
+
+  .promo-banner {
+    margin: var(--promo-margin-mobile);
+  }
+
+  .promo-inner {
+    padding: 0 var(--promo-pad-x-mobile);
+  }
+
+  .promo-img {
+    border-radius: var(--promo-border-radius-mobile);
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  :root {
+    --promo-pad-x: 12px;
+    --promo-margin: 12px 0;
+  }
+
+  .promo-inner {
+    padding: 0 var(--promo-pad-x);
+  }
+
+  .promo-banner {
+    margin: var(--promo-margin);
+  }
+
+  .promo-img {
+    border-radius: 8px;
+  }
+}
+
+/* Touch Devices */
+@media (hover: none) and (pointer: coarse) {
+  .promo-img:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .promo-img {
+    border: 2px solid #000;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .promo-img {
+    transition: none;
+  }
+
+  .promo-img:hover {
+    transform: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .promo-banner {
+    display: none;
+  }
 }

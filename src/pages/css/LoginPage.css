@@ -1,5 +1,561 @@
-.login-page { max-width:480px; margin:40px auto; padding:0 20px; }
-.login-card { background:#fff; border-radius:10px; padding:20px; box-shadow:0 12px 40px rgba(11,12,14,0.06); display:flex; flex-direction:column; gap:12px; }
-.login-card input[type="text"], .login-card input[type="password"] { padding:10px; border-radius:8px; border:1px solid #eef2f6; }
-.admin-row { display:flex; gap:8px; align-items:center; font-size:14px; color:#334155; }
-.btn { padding:12px; border-radius:8px; background:#ff2b8c; color:#fff; border:none; font-weight:800; cursor:pointer; }
+/* LoginPage.css - Exact Nykaa-style login page */
+:root {
+  --nykaa-pink: #fc2779;
+  --nykaa-pink-hover: #e0226a;
+  --nykaa-pink-light: rgba(252, 39, 121, 0.1);
+
+  --nykaa-gray-50: #f9fafb;
+  --nykaa-gray-100: #f3f4f6;
+  --nykaa-gray-200: #e5e7eb;
+  --nykaa-gray-300: #d1d5db;
+  --nykaa-gray-400: #9ca3af;
+  --nykaa-gray-500: #6b7280;
+  --nykaa-gray-600: #4b5563;
+  --nykaa-gray-700: #374151;
+  --nykaa-gray-800: #1f2937;
+  --nykaa-gray-900: #111827;
+  --nykaa-white: #ffffff;
+  --nykaa-black: #000000;
+}
+
+/* Page Container - Clean white background like Nykaa */
+.login-page {
+  min-height: 100vh;
+  background: var(--nykaa-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Login Card - Exact Nykaa styling */
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  background: var(--nykaa-white);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+}
+
+/* Title - Exact Nykaa typography */
+.login-card h2 {
+  font-size: 24px;
+  font-weight: 500;
+  color: var(--nykaa-gray-900);
+  text-align: center;
+  margin: 0 0 32px 0;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Input Fields - Ultra Professional Nykaa Style */
+.login-input {
+  width: 100%;
+  padding: 18px 20px;
+  border: 2px solid var(--nykaa-gray-200);
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  background: linear-gradient(135deg, var(--nykaa-white) 0%, #fefefe 100%);
+  color: var(--nykaa-gray-900);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  outline: none;
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  position: relative;
+}
+
+.login-input:focus {
+  border-color: var(--nykaa-pink);
+  box-shadow:
+    0 0 0 4px rgba(252, 39, 121, 0.15),
+    0 4px 16px rgba(252, 39, 121, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  background: var(--nykaa-white);
+  transform: translateY(-1px);
+}
+
+.login-input:hover {
+  border-color: var(--nykaa-gray-400);
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transform: translateY(-0.5px);
+}
+
+.login-input::placeholder {
+  color: var(--nykaa-gray-400);
+  font-weight: 400;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+}
+
+.login-input:focus::placeholder {
+  color: var(--nykaa-gray-300);
+  opacity: 0.5;
+  transform: translateX(2px);
+}
+
+/* Input validation states */
+.login-card input:invalid {
+  border-color: #ef4444;
+}
+
+.login-card input:valid {
+  border-color: var(--nykaa-gray-300);
+}
+
+/* Admin Checkbox - Professional Nykaa style */
+.admin-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: var(--nykaa-gray-700);
+  cursor: pointer;
+  user-select: none;
+  font-weight: 500;
+  padding: 16px 20px;
+  border: 2px solid var(--nykaa-gray-200);
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--nykaa-white) 0%, #fefefe 100%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.08),
+    0 1px 3px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  width: 100%;
+  box-sizing: border-box;
+  justify-content: flex-start;
+}
+
+.admin-checkbox:hover {
+  border-color: var(--nykaa-gray-400);
+  box-shadow:
+    0 3px 12px rgba(0, 0, 0, 0.12),
+    0 1px 4px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  transform: translateY(-1px);
+}
+
+.admin-checkbox input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+/* Custom checkbox styling for better appearance */
+.admin-row input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: 2px solid var(--nykaa-gray-300);
+  border-radius: 4px;
+  background: var(--nykaa-white);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+/* Admin checkbox input with different font and styling */
+.admin-checkbox-input {
+  font-family: 'Courier New', monospace;
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--nykaa-pink);
+  border: 2px solid var(--nykaa-pink);
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--nykaa-white) 0%, var(--nykaa-pink-light) 100%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin-checkbox-input:hover {
+  border-color: var(--nykaa-pink-hover);
+  box-shadow: 0 0 0 3px rgba(252, 39, 121, 0.2);
+}
+
+.admin-checkbox-input:checked {
+  background: var(--nykaa-pink);
+  border-color: var(--nykaa-pink);
+}
+
+.admin-checkbox-input:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--nykaa-white);
+  font-size: 12px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.admin-row input[type="checkbox"]:checked {
+  background: var(--nykaa-pink);
+  border-color: var(--nykaa-pink);
+}
+
+.admin-row input[type="checkbox"]:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: var(--nykaa-white);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.admin-row input[type="checkbox"]:hover {
+  border-color: var(--nykaa-gray-400);
+}
+
+.admin-row input[type="checkbox"]:focus {
+  outline: 2px solid var(--nykaa-pink);
+  outline-offset: 2px;
+}
+
+/* Submit Button - Exact Nykaa pink */
+.login-card .btn {
+  width: 100%;
+  padding: 16px;
+  background: var(--nykaa-pink);
+  color: var(--nykaa-white);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  outline: none;
+  margin-bottom: 24px;
+}
+
+.login-card .btn:hover {
+  background: var(--nykaa-pink-hover);
+}
+
+.login-card .btn:active {
+  background: var(--nykaa-pink);
+}
+
+/* Loading State */
+.login-card .btn.loading {
+  pointer-events: none;
+  position: relative;
+}
+
+.login-card .btn.loading::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: auto;
+  border: 2px solid transparent;
+  border-top-color: var(--nykaa-white);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Additional Links - Nykaa footer style */
+.login-links {
+  text-align: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--nykaa-gray-200);
+}
+
+.login-links a {
+  color: var(--nykaa-pink);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.login-links a:hover {
+  color: var(--nykaa-pink-hover);
+  text-decoration: underline;
+}
+
+.login-links .divider {
+  margin: 0 8px;
+  color: var(--nykaa-gray-400);
+}
+
+/* Social Login Section - Nykaa style */
+.social-login {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.social-login .divider {
+  position: relative;
+  margin: 24px 0;
+  color: var(--nykaa-gray-500);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.social-login .divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--nykaa-gray-200);
+  z-index: 0;
+}
+
+.social-login .divider span {
+  background: var(--nykaa-white);
+  padding: 0 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.social-btn {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--nykaa-gray-300);
+  border-radius: 8px;
+  background: var(--nykaa-white);
+  color: var(--nykaa-gray-700);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.social-btn:hover {
+  border-color: var(--nykaa-gray-400);
+  background: var(--nykaa-gray-50);
+}
+
+.social-btn.google {
+  border-color: #4285f4;
+  color: #4285f4;
+}
+
+.social-btn.google:hover {
+  background: rgba(66, 133, 244, 0.05);
+  border-color: #4285f4;
+}
+
+.social-btn.facebook {
+  border-color: #1877f2;
+  color: #1877f2;
+}
+
+.social-btn.facebook:hover {
+  background: rgba(24, 119, 242, 0.05);
+  border-color: #1877f2;
+}
+
+/* Responsive Design - Nykaa breakpoints */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .login-page {
+    padding: 20px;
+  }
+
+  .login-card h2 {
+    font-size: 22px;
+    margin-bottom: 28px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .login-page {
+    padding: 16px;
+  }
+
+  .login-card h2 {
+    font-size: 20px;
+    margin-bottom: 24px;
+  }
+
+  .login-card input[type="text"],
+  .login-card input[type="email"],
+  .login-card input[type="password"] {
+    padding: 14px 16px;
+    font-size: 16px; /* Prevent zoom on iOS */
+    margin-bottom: 12px;
+  }
+
+  .admin-row {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+
+  .login-card .btn {
+    padding: 14px 16px;
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+
+  .login-links {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+
+  .social-login {
+    margin-top: 24px;
+  }
+}
+
+/* Touch Devices */
+@media (hover: none) and (pointer: coarse) {
+  .login-card .btn:hover {
+    background: var(--nykaa-pink);
+  }
+
+  .social-btn:hover {
+    border-color: var(--nykaa-gray-300);
+    background: var(--nykaa-white);
+  }
+
+  .login-card input:focus {
+    border-color: var(--nykaa-pink);
+  }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+  .login-card input {
+    border: 2px solid var(--nykaa-black);
+  }
+
+  .login-card .btn {
+    border: 2px solid var(--nykaa-black);
+  }
+
+  .login-card h2 {
+    color: var(--nykaa-black);
+  }
+
+  .admin-row {
+    color: var(--nykaa-black);
+  }
+
+  .login-links a {
+    color: var(--nykaa-black);
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .login-card input,
+  .login-card .btn,
+  .social-btn,
+  .login-links a {
+    transition: none;
+  }
+
+  .login-card .btn.loading::after {
+    animation: none;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .login-page {
+    background: var(--nykaa-gray-900);
+  }
+
+  .login-card h2 {
+    color: var(--nykaa-white);
+  }
+
+  .login-card input {
+    background: var(--nykaa-gray-700);
+    border-color: var(--nykaa-gray-600);
+    color: var(--nykaa-white);
+  }
+
+  .login-card input::placeholder {
+    color: var(--nykaa-gray-400);
+  }
+
+  .admin-row {
+    color: var(--nykaa-gray-300);
+  }
+
+  .social-btn {
+    background: var(--nykaa-gray-800);
+    border-color: var(--nykaa-gray-600);
+    color: var(--nykaa-gray-300);
+  }
+
+  .login-links {
+    border-color: var(--nykaa-gray-700);
+  }
+}
+
+/* Print styles */
+@media print {
+  .login-page {
+    background: var(--nykaa-white);
+  }
+
+  .login-card .btn,
+  .social-btn {
+    display: none;
+  }
+
+  .login-links {
+    display: none;
+  }
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Focus visible for better accessibility */
+.login-card input:focus-visible,
+.login-card .btn:focus-visible,
+.admin-row input:focus-visible,
+.social-btn:focus-visible {
+  outline: 2px solid var(--nykaa-pink);
+  outline-offset: 2px;
+}
+
+/* Error states */
+.login-card input.error {
+  border-color: #ef4444;
+  box-shadow: none;
+}
+
+.error-message {
+  color: #ef4444;
+  font-size: 14px;
+  margin-top: -12px;
+  margin-bottom: 16px;
+  display: block;
+}

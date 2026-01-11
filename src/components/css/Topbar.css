@@ -1,46 +1,295 @@
 :root {
   --topbar-h: 44px;
+  --topbar-h-mobile: 40px;
   --mar-left: 260px;
-  --action-icon-size:18px;
-  --actions-right:18px;
+  --mar-left-tablet: 200px;
+  --mar-left-mobile: 20px;
+  --action-icon-size: 18px;
+  --action-icon-size-mobile: 16px;
+  --actions-right: 18px;
+  --actions-right-mobile: 12px;
   --sep-color: rgba(0,0,0,0.12);
   --sep-h: 20px;
+  --page-pad: 20px;
+  --page-pad-mobile: 12px;
 }
 
-.top-banner{
-  width:100%;
-  height:var(--topbar-h);
+/* Top Banner Container */
+.top-banner {
+  width: 100%;
+  height: var(--topbar-h);
   background-image: url("/common-strip.jpg");
-  background-size:cover;
-  background-position:center;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding-left:20px;
-  padding-right:var(--actions-right);
-  box-sizing:border-box;
-  user-select:none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: var(--page-pad);
+  padding-right: var(--actions-right);
+  box-sizing: border-box;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
 }
 
 /* Left marquee wrapper — maintains left alignment */
-.marquee-wrap{ display:flex; align-items:center; flex:1 1 auto; min-width:0; padding-left:var(--mar-left); }
-.vertical-marquee{ display:flex; flex-direction:column; gap:8px; align-items:flex-start; animation:slideUp 9s linear infinite; }
-.marquee-item{ font-size:15px; font-weight:600; color:#000; white-space:nowrap; transition:color .18s; }
-.top-banner:hover .marquee-item{ color:#fff; }
+.marquee-wrap {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: var(--mar-left);
+  overflow: hidden;
+}
+
+.vertical-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+  animation: slideUp 9s linear infinite;
+  animation-fill-mode: both;
+}
+
+.marquee-item {
+  font-size: 15px;
+  font-weight: 600;
+  color: #000;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+  line-height: 1.2;
+}
+
+.top-banner:hover .marquee-item {
+  color: #fff;
+}
 
 /* Right action group */
-.topbar-actions{ display:flex; align-items:center; gap:12px; flex:0 0 auto; }
-.action-item{ display:inline-flex; align-items:center; gap:8px; padding:6px 8px; border-radius:6px; cursor:pointer; }
-.action-icon{ width:var(--action-icon-size); height:var(--action-icon-size); object-fit:contain; }
-.action-label{ font-size:14px; font-weight:500; color:rgba(0,0,0,0.92); }
-.action-sep{ width:1px; height:var(--sep-h); background:var(--sep-color); margin:0 6px; }
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+  z-index: 2;
+}
 
-/* responsive */
-@media (max-width:1200px){
-  .marquee-wrap{ padding-left:200px; }
+.action-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  border: none;
+  background: transparent;
 }
-@media (max-width:520px){
-  .action-label{ display:none }
-  .action-sep{ display:none }
+
+.action-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  transform: translateY(-1px);
 }
-@keyframes slideUp{0%{transform:translateY(100%)}100%{transform:translateY(-100%)}}
+
+.action-item:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 2px;
+}
+
+.action-icon {
+  width: var(--action-icon-size);
+  height: var(--action-icon-size);
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.action-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(0, 0, 0, 0.92);
+  white-space: nowrap;
+}
+
+.action-sep {
+  width: 1px;
+  height: var(--sep-h);
+  background: var(--sep-color);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+
+/* Responsive Design */
+
+/* Large Desktop */
+@media (max-width: 1400px) {
+  :root {
+    --mar-left: 220px;
+  }
+}
+
+/* Desktop */
+@media (max-width: 1200px) {
+  :root {
+    --mar-left: var(--mar-left-tablet);
+  }
+
+  .marquee-wrap {
+    padding-left: var(--mar-left-tablet);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --mar-left: 150px;
+    --action-icon-size: 16px;
+  }
+
+  .marquee-wrap {
+    padding-left: 150px;
+  }
+
+  .topbar-actions {
+    gap: 10px;
+  }
+
+  .action-item {
+    padding: 5px 6px;
+    gap: 6px;
+  }
+
+  .action-label {
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  :root {
+    --topbar-h: var(--topbar-h-mobile);
+    --mar-left: var(--mar-left-mobile);
+    --action-icon-size: var(--action-icon-size-mobile);
+    --actions-right: var(--actions-right-mobile);
+    --page-pad: var(--page-pad-mobile);
+  }
+
+  .top-banner {
+    height: var(--topbar-h-mobile);
+    padding-left: var(--page-pad-mobile);
+    padding-right: var(--actions-right-mobile);
+  }
+
+  .marquee-wrap {
+    padding-left: var(--mar-left-mobile);
+  }
+
+  .vertical-marquee {
+    gap: 6px;
+  }
+
+  .marquee-item {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .topbar-actions {
+    gap: 8px;
+  }
+
+  .action-item {
+    padding: 4px 6px;
+    gap: 4px;
+  }
+
+  .action-label {
+    font-size: 12px;
+  }
+
+  .action-sep {
+    height: 16px;
+    margin: 0 4px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 520px) {
+  .action-label {
+    display: none;
+  }
+
+  .action-sep {
+    display: none;
+  }
+
+  .action-item {
+    padding: 6px;
+  }
+
+  .marquee-wrap {
+    padding-left: 15px;
+  }
+
+  .marquee-item {
+    font-size: 13px;
+  }
+}
+
+/* Extra Small Mobile */
+@media (max-width: 480px) {
+  .top-banner {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .marquee-wrap {
+    padding-left: 10px;
+  }
+
+  .topbar-actions {
+    gap: 6px;
+  }
+
+  .action-item {
+    padding: 5px;
+  }
+}
+
+/* Animation Keyframes */
+@keyframes slideUp {
+  0% {
+    transform: translateY(100%);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .vertical-marquee {
+    animation: none;
+  }
+
+  .vertical-marquee .marquee-item:first-child {
+    display: block;
+  }
+
+  .vertical-marquee .marquee-item:not(:first-child) {
+    display: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .action-label {
+    color: #000;
+  }
+
+  .marquee-item {
+    color: #000;
+  }
+
+  .top-banner:hover .marquee-item {
+    color: #fff;
+  }
+}

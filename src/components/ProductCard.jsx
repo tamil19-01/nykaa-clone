@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { addToCart } from "../features/cart/cartSlice";
+import { add as addToCart } from "../features/cart/cartSlice";
 
 export default function ProductCard({ product }) {
   const dispatch = useDispatch();

@@ -90,17 +90,320 @@
 .pd-specs ul { margin:0; padding-left:18px; color:#334155; font-size:14px; }
 .pd-specs li { margin:6px 0; }
 
-/* reviews */
-.pd-reviews { margin-top:10px; }
-.pd-review-list { display:flex; flex-direction:column; gap:10px; }
-.pd-review { padding:12px; border-radius:10px; background:#fff; border:1px solid #eef2f6; color:#334155; }
+/* Key Benefits */
+.pd-benefits { margin-top: 24px; }
+.pd-benefits h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+/* How to Use */
+.pd-how-to-use { margin-top: 24px; }
+.pd-how-to-use h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.usage-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.usage-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: #fc2779;
+  color: white;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.step-content h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 4px 0;
+}
+
+.step-content p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Product Details */
+.pd-specs {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #eef2f6;
+  margin-top: 24px;
+}
+
+.pd-specs h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 16px;
+}
+
+.specs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.spec-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.spec-item:last-child {
+  border-bottom: none;
+}
+
+.spec-label {
+  font-size: 14px;
+  color: #666;
+  font-weight: 500;
+}
+
+.spec-value {
+  font-size: 14px;
+  color: #333;
+  font-weight: 600;
+  text-align: right;
+}
+
+/* Reviews */
+.pd-reviews { margin-top: 24px; }
+
+.reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.reviews-header h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #333;
+  margin: 0;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.overall-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.rating-number {
+  font-size: 24px;
+  font-weight: 700;
+  color: #333;
+}
+
+.rating-stars {
+  display: flex;
+  gap: 2px;
+}
+
+.rating-count {
+  font-size: 14px;
+  color: #666;
+}
+
+.pd-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pd-review {
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #eef2f6;
+  color: #334155;
+}
+
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.reviewer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reviewer-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.review-rating {
+  display: flex;
+  gap: 2px;
+}
+
+.review-date {
+  font-size: 12px;
+  color: #999;
+}
+
+.review-text {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.pd-review.empty {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.empty-review-icon {
+  margin-bottom: 16px;
+  opacity: 0.6;
+}
+
+.pd-review.empty p {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 16px;
+}
 
 /* utility */
-.pd-loading, .pd-notfound { padding:28px; font-size:18px; color:#667085; text-align:center; }
+.pd-loading, .pd-notfound {
+  padding: 28px;
+  font-size: 18px;
+  color: #667085;
+  text-align: center;
+}
 
 /* small screens */
-@media (max-width:520px) {
-  .pd-main-img-wrapper { min-height: 260px; }
-  .pd-price { font-size:22px; }
-  .pd-root { padding: 0 14px; }
+@media (max-width: 768px) {
+  .pd-root {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .specs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .spec-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .spec-value {
+    text-align: left;
+  }
+
+  .reviews-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .usage-step {
+    gap: 12px;
+  }
+
+  .step-content h4 {
+    font-size: 14px;
+  }
+
+  .step-content p {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pd-main-img-wrapper {
+    min-height: 260px;
+  }
+
+  .pd-price {
+    font-size: 22px;
+  }
+
+  .pd-root {
+    padding: 0 14px;
+  }
+
+  .pd-benefits,
+  .pd-how-to-use,
+  .pd-specs,
+  .pd-reviews {
+    margin-top: 20px;
+  }
+
+  .benefits-grid,
+  .specs-grid {
+    gap: 8px;
+  }
+
+  .benefit-item,
+  .spec-item {
+    padding: 10px;
+  }
 }

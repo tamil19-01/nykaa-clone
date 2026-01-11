@@ -1,12 +1,62 @@
-/* GLOBAL spotlight variables */
+/* GLOBAL VARIABLES */
 :root {
+  /* Breakpoints */
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+
+  /* Colors */
+  --color-primary-pink: #fc2779;
+  --color-secondary-pink: #ff2b8c;
+  --color-text-primary: #111;
+  --color-text-secondary: #666;
+  --color-text-muted: #999;
+  --color-bg-primary: #fff;
+  --color-bg-secondary: #f6f6f6;
+  --color-border: rgba(0,0,0,0.06);
+  --color-shadow: rgba(11,12,14,0.10);
+
+  /* Fonts */
+  --font-family-primary: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 28px;
+  --spacing-4xl: 32px;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 4px rgba(0,0,0,0.02);
+  --shadow-md: 0 4px 12px rgba(252, 39, 121, 0.1);
+  --shadow-lg: 0 8px 22px rgba(255,43,140,0.08);
+  --shadow-xl: 0 16px 36px rgba(11,12,14,0.10);
+
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.3s ease;
+
+  /* Layout */
+  --site-max-width: 1400px;
+  --page-pad: 32px;
+  --page-pad-mobile: 15px;
+
+  /* Spotlight variables (preserved) */
   --spot-max-width: 1400px;
   --spot-pad-x: 24px;
   --spot-gap: 28px;
   --spot-count: 3;
   --spot-card-h: 340px;
   --spot-radius: 14px;
-  --spot-shadow: 0 16px 36px rgba(11,12,14,0.10);
+  --spot-shadow: var(--shadow-xl);
   --spot-arrow-offset-x: -8px;
 }
 
