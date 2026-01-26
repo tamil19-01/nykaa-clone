@@ -18,96 +18,120 @@ import WishlistPage from "./pages/WishlistPage";
 
 import RequireAuth from "./components/RequireAuth";
 
+function Layout({ children }) {
+  return (
+    <>
+      <Topbar />
+      <Header />
+      <CategoryNav />
+      {children}
+      <Footer />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <Routes>
-      <Route
-        path="/"
-        element={<LoginPage />}
-      />
-
+      <Route path="/" element={<LoginPage />} />
       <Route
         path="/home"
         element={
-          <>
-            <Topbar />
-            <Header />
-            <CategoryNav />
-
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/products" element={<ProductListing />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/luxe" element={<LuxePage />} />
-              <Route path="/wishlist" element={<WishlistPage />} />
-              <Route path="/cart" element={<CartPage />} />
-
-              <Route
-                path="/checkout"
-                element={
-                  <RequireAuth>
-                    <CheckoutPage />
-                  </RequireAuth>
-                }
-              />
-
-              <Route path="/payment" element={<PaymentPage />} />
-              <Route path="/order-success" element={<OrderSuccess />} />
-
-              <Route
-                path="/admin"
-                element={
-                  <RequireAuth role="admin">
-                    <AdminPanel />
-                  </RequireAuth>
-                }
-              />
-            </Routes>
-
-            <Footer />
-          </>
+          <Layout>
+            <Home />
+          </Layout>
         }
       />
-
       <Route
-        path="/*"
+        path="/products"
         element={
-          <>
-            <Topbar />
-            <Header />
-            <CategoryNav />
-
-            <Routes>
-              <Route path="/products" element={<ProductListing />} />
-              <Route path="/product/:id" element={<ProductDetail />} />
-              <Route path="/luxe" element={<LuxePage />} />
-              <Route path="/wishlist" element={<WishlistPage />} />
-              <Route path="/cart" element={<CartPage />} />
-
-              <Route
-                path="/checkout"
-                element={
-                  <RequireAuth>
-                    <CheckoutPage />
-                  </RequireAuth>
-                }
-              />
-
-              <Route path="/payment" element={<PaymentPage />} />
-              <Route path="/order-success" element={<OrderSuccess />} />
-
-              <Route
-                path="/admin"
-                element={
-                  <RequireAuth role="admin">
-                    <AdminPanel />
-                  </RequireAuth>
-                }
-              />
-            </Routes>
-
-            <Footer />
-          </>
+          <Layout>
+            <ProductListing />
+          </Layout>
+        }
+      />
+      <Route
+        path="/products/:category"
+        element={
+          <Layout>
+            <ProductListing />
+          </Layout>
+        }
+      />
+      <Route
+        path="/products/:category/:subcategory"
+        element={
+          <Layout>
+            <ProductListing />
+          </Layout>
+        }
+      />
+      <Route
+        path="/product/:id"
+        element={
+          <Layout>
+            <ProductDetail />
+          </Layout>
+        }
+      />
+      <Route
+        path="/luxe"
+        element={
+          <Layout>
+            <LuxePage />
+          </Layout>
+        }
+      />
+      <Route
+        path="/wishlist"
+        element={
+          <Layout>
+            <WishlistPage />
+          </Layout>
+        }
+      />
+      <Route
+        path="/cart"
+        element={
+          <Layout>
+            <CartPage />
+          </Layout>
+        }
+      />
+      <Route
+        path="/checkout"
+        element={
+          <Layout>
+            <RequireAuth>
+              <CheckoutPage />
+            </RequireAuth>
+          </Layout>
+        }
+      />
+      <Route
+        path="/payment"
+        element={
+          <Layout>
+            <PaymentPage />
+          </Layout>
+        }
+      />
+      <Route
+        path="/order-success"
+        element={
+          <Layout>
+            <OrderSuccess />
+          </Layout>
+        }
+      />
+      <Route
+        path="/admin"
+        element={
+          <Layout>
+            <RequireAuth role="admin">
+              <AdminPanel />
+            </RequireAuth>
+          </Layout>
         }
       />
     </Routes>

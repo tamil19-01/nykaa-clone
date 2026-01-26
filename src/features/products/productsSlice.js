@@ -1,7 +1,9 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import productsData from "../../data/products";
 
 /*
   Uses Fake Store API: https://fakestoreapi.com
+  Falls back to local dummy data with category/subcategory structure
 */
 
 /* =======================
@@ -12,11 +14,21 @@ export const fetchProducts = createAsyncThunk(
   "products/fetchList",
   async (_, { rejectWithValue }) => {
     try {
+      console.log("Attempting to fetch from fakestore API...");
       const res = await fetch("https://fakestoreapi.com/products");
       if (!res.ok) throw new Error("Failed to fetch products");
-      return await res.json();
+      const apiData = await res.json();
+      console.log("Successfully fetched from API:", apiData.length, "products");
+
+      // Combine API data with local dummy data
+      const combinedData = [...apiData, ...productsData];
+      console.log("Local data:", productsData.length, "products");
+      console.log("Combined data:", combinedData.length, "products");
+      return combinedData;
     } catch (err) {
-      return rejectWithValue(err.message || "Unknown error");
+      console.warn("API failed, falling back to local dummy data:", err.message);
+      console.log("Using local data:", productsData.length, "products");
+      return productsData;
     }
   }
 );

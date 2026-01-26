@@ -2,17 +2,19 @@
 import React, { useEffect, useState, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts } from "../features/products/productsSlice";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams, useParams } from "react-router-dom";
 import "./css/ProductListing.css";
 
 export default function ProductListing() {
   const dispatch = useDispatch();
   const { list, status, error } = useSelector((s) => s.products);
   const [searchParams, setSearchParams] = useSearchParams();
+  const { category, subcategory } = useParams();
 
   // Filters and search state
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
-  const [selectedCategory, setSelectedCategory] = useState(searchParams.get('category') || '');
+  const [selectedCategory, setSelectedCategory] = useState(category || searchParams.get('category') || '');
+  const [selectedSubcategory, setSelectedSubcategory] = useState(subcategory || searchParams.get('subcategory') || '');
   const [sortBy, setSortBy] = useState(searchParams.get('sort') || 'default');
   const [priceRange, setPriceRange] = useState(searchParams.get('priceRange') || '');
 
@@ -25,10 +27,11 @@ export default function ProductListing() {
     const params = new URLSearchParams();
     if (searchQuery) params.set('q', searchQuery);
     if (selectedCategory) params.set('category', selectedCategory);
+    if (selectedSubcategory) params.set('subcategory', selectedSubcategory);
     if (sortBy !== 'default') params.set('sort', sortBy);
     if (priceRange) params.set('priceRange', priceRange);
     setSearchParams(params);
-  }, [searchQuery, selectedCategory, sortBy, priceRange, setSearchParams]);
+  }, [searchQuery, selectedCategory, selectedSubcategory, sortBy, priceRange, setSearchParams]);
 
   // Get unique categories
   const categories = useMemo(() => {
@@ -45,6 +48,10 @@ export default function ProductListing() {
 
       const matchesCategory = !selectedCategory || product.category === selectedCategory;
 
+      const matchesSubcategory = !selectedSubcategory ||
+        product.title.toLowerCase().includes(selectedSubcategory.toLowerCase()) ||
+        product.description?.toLowerCase().includes(selectedSubcategory.toLowerCase());
+
       const matchesPrice = !priceRange || (() => {
         const price = Math.round(product.price);
         switch (priceRange) {
@@ -56,7 +63,7 @@ export default function ProductListing() {
         }
       })();
 
-      return matchesSearch && matchesCategory && matchesPrice;
+      return matchesSearch && matchesCategory && matchesSubcategory && matchesPrice;
     });
 
     // Sort products
@@ -78,7 +85,7 @@ export default function ProductListing() {
     }
 
     return filtered;
-  }, [list, searchQuery, selectedCategory, sortBy, priceRange]);
+  }, [list, searchQuery, selectedCategory, selectedSubcategory, sortBy, priceRange]);
 
   if (status === "loading") return <div className="container">Loading products…</div>;
   if (status === "failed") return <div className="container">Error: {error}</div>;
@@ -87,7 +94,11 @@ export default function ProductListing() {
     <div className="product-list container">
       {/* Header */}
       <div className="pl-header">
-        <h1 className="pl-title">All Products</h1>
+        <h1 className="pl-title">
+          {selectedSubcategory ? selectedSubcategory :
+           selectedCategory ? selectedCategory :
+           'All Products'}
+        </h1>
         <p className="pl-count">{filteredProducts.length} products found</p>
       </div>
 

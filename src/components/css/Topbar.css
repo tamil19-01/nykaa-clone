@@ -1,20 +1,29 @@
 :root {
-  --topbar-h: 44px;
-  --topbar-h-mobile: 40px;
+  --topbar-h: 52px;
+  --topbar-h-mobile: 48px;
+
   --mar-left: 260px;
   --mar-left-tablet: 200px;
   --mar-left-mobile: 20px;
+
   --action-icon-size: 18px;
   --action-icon-size-mobile: 16px;
+
   --actions-right: 18px;
   --actions-right-mobile: 12px;
-  --sep-color: rgba(0,0,0,0.12);
+
+  --sep-color: rgba(0, 0, 0, 0.12);
   --sep-h: 20px;
+
   --page-pad: 20px;
   --page-pad-mobile: 12px;
+
+  --action-width: 130px;
 }
 
-/* Top Banner Container */
+/* =========================
+   TOP BANNER
+========================= */
 .top-banner {
   width: 100%;
   height: var(--topbar-h);
@@ -22,18 +31,22 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
+
   padding-left: var(--page-pad);
   padding-right: var(--actions-right);
+
   box-sizing: border-box;
-  user-select: none;
   position: relative;
-  overflow: hidden;
+  user-select: none;
 }
 
-/* Left marquee wrapper — maintains left alignment */
+/* =========================
+   MARQUEE
+========================= */
 .marquee-wrap {
   display: flex;
   align-items: center;
@@ -48,7 +61,8 @@
   flex-direction: column;
   gap: 8px;
   align-items: flex-start;
-  animation: slideUp 9s linear infinite;
+  animation: slideDown 15s linear infinite;
+  animation-delay: 0.235s;
   animation-fill-mode: both;
 }
 
@@ -57,39 +71,42 @@
   font-weight: 600;
   color: #000;
   white-space: nowrap;
-  transition: color 0.18s ease;
   line-height: 1.2;
+  transition: color 0.18s ease;
 }
 
 .top-banner:hover .marquee-item {
   color: #fff;
 }
 
-/* Right action group */
+/* =========================
+   ACTIONS (RIGHT SIDE)
+========================= */
 .topbar-actions {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  flex: 0 0 auto;
-  z-index: 2;
+  align-items: center; /* ✅ vertical center */
+  height: 100%;
 }
 
 .action-item {
-  display: inline-flex;
+  height: 36px;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 8px;
+  justify-content: center;
+
+  width: var(--action-width);
+  min-width: var(--action-width);
+
+  padding: 0 10px;
   border-radius: 6px;
-  cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  border: none;
+
+  border: 1px solid rgba(0,0,0,0.12);
   background: transparent;
+
+  box-sizing: border-box;
+  overflow: hidden;   /* ✅ key line */
 }
 
-.action-item:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  transform: translateY(-1px);
-}
 
 .action-item:focus {
   outline: 2px solid rgba(255, 255, 255, 0.5);
@@ -97,19 +114,35 @@
 }
 
 .action-icon {
-  width: var(--action-icon-size);
-  height: var(--action-icon-size);
-  object-fit: contain;
+  display: inline-flex;              /* prevents font ascent overflow */
+  align-items: center;
+  justify-content: center;
+
+  font-size: var(--action-icon-size);
+  line-height: 1;             /* ✅ critical */
+  height: 1em;
+  width: 1em;
+
+  color: #666;
   flex-shrink: 0;
 }
+
 
 .action-label {
   font-size: 14px;
   font-weight: 500;
   color: rgba(0, 0, 0, 0.92);
   white-space: nowrap;
+  text-align: center;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+   position: relative;
+  top: 1px;              /* ✅ adjust text down */
+  line-height: 1;
 }
 
+/* Divider */
 .action-sep {
   width: 1px;
   height: var(--sep-h);
@@ -118,7 +151,9 @@
   flex-shrink: 0;
 }
 
-/* Responsive Design */
+/* =========================
+   RESPONSIVE
+========================= */
 
 /* Large Desktop */
 @media (max-width: 1400px) {
@@ -143,19 +178,15 @@
   :root {
     --mar-left: 150px;
     --action-icon-size: 16px;
+    --action-width: 120px;
   }
 
   .marquee-wrap {
     padding-left: 150px;
   }
 
-  .topbar-actions {
-    gap: 10px;
-  }
-
   .action-item {
     padding: 5px 6px;
-    gap: 6px;
   }
 
   .action-label {
@@ -171,6 +202,7 @@
     --action-icon-size: var(--action-icon-size-mobile);
     --actions-right: var(--actions-right-mobile);
     --page-pad: var(--page-pad-mobile);
+    --action-width: 110px;
   }
 
   .top-banner {
@@ -183,22 +215,9 @@
     padding-left: var(--mar-left-mobile);
   }
 
-  .vertical-marquee {
-    gap: 6px;
-  }
-
   .marquee-item {
     font-size: 14px;
     font-weight: 500;
-  }
-
-  .topbar-actions {
-    gap: 8px;
-  }
-
-  .action-item {
-    padding: 4px 6px;
-    gap: 4px;
   }
 
   .action-label {
@@ -222,6 +241,8 @@
   }
 
   .action-item {
+    width: auto;
+    min-width: auto;
     padding: 6px;
   }
 
@@ -248,30 +269,35 @@
   .topbar-actions {
     gap: 6px;
   }
-
-  .action-item {
-    padding: 5px;
-  }
 }
 
-/* Animation Keyframes */
-@keyframes slideUp {
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes slideLeft {
   0% {
-    transform: translateY(100%);
+    transform: translateX(100%);
   }
   100% {
-    transform: translateY(-100%);
+    transform: translateX(-100%);
   }
 }
 
-/* Accessibility */
+@keyframes slideDown {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* =========================
+   ACCESSIBILITY
+========================= */
 @media (prefers-reduced-motion: reduce) {
   .vertical-marquee {
     animation: none;
-  }
-
-  .vertical-marquee .marquee-item:first-child {
-    display: block;
   }
 
   .vertical-marquee .marquee-item:not(:first-child) {
@@ -279,12 +305,8 @@
   }
 }
 
-/* High contrast mode support */
 @media (prefers-contrast: high) {
-  .action-label {
-    color: #000;
-  }
-
+  .action-label,
   .marquee-item {
     color: #000;
   }

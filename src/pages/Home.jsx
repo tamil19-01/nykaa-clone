@@ -3,10 +3,9 @@ import React from "react";
 import HeroCarousel from "../components/HeroCarousel";
 import PromoBanner from "../components/PromoBanner";
 import SpotlightSection from "../components/SpotlightSection";
+import CategoryTiles from "../components/CategoryTiles";
 import LuxeGrid from "../components/LuxeGrid";
 import PopularSeason from "../components/PopularSeason";
-
-/* inside Home or appropriate component, place below SpotlightSection */
 
 export default function Home() {
   return (
@@ -14,9 +13,9 @@ export default function Home() {
       <HeroCarousel />
       <PromoBanner />
       <SpotlightSection />
+      <CategoryTiles />
       <LuxeGrid />
       <PopularSeason />
-
     </>
   );
 }

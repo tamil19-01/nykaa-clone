@@ -34,6 +34,7 @@
   color: #333;
   font-size: 12px;
   font-weight: 500;
+  position: relative;
 }
 
 .action-item:hover {
@@ -101,6 +102,16 @@
 .dropdown-menu a:hover,
 .dropdown-menu button:hover {
   background-color: #f8f8f8;
+}
+
+.logout-option {
+  color: #dc3545;
+  font-weight: 500;
+}
+
+.logout-option:hover {
+  background-color: #ffebee;
+  color: #b71c1c;
 }
 
 /* Logout Button */
@@ -287,9 +298,10 @@
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-left: 12px;
+  gap: 16px;
+  margin-left: auto;
   flex-shrink: 0;
+  padding-left: 20px;
 }
 
 .signin-btn {

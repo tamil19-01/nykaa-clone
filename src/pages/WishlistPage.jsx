@@ -6,7 +6,9 @@ import ProductCard from "../components/ProductCard";
 import "./css/WishlistPage.css";
 
 export default function WishlistPage() {
-  const wishlistItems = useSelector((state) => state.wishlist.items);
+  const wishlistIds = useSelector((state) => state.wishlist.ids);
+  const products = useSelector((state) => state.products.list);
+  const wishlistItems = products.filter(product => wishlistIds.includes(product.id));
   const dispatch = useDispatch();
 
   const handleRemoveFromWishlist = (productId) => {
