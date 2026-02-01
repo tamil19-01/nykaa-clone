@@ -6,6 +6,9 @@ import App from "./App";
 import { store } from "./store";
 import "./index.css";
 
+// Scroll to top on page load
+window.scrollTo(0, 0);
+
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <Provider store={store}>

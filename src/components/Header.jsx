@@ -26,12 +26,20 @@ export default function Header() {
 
   useEffect(() => {
     if (count > prevCount.current) {
-      setPop(true);
-      const t = setTimeout(() => setPop(false), 420);
-      return () => clearTimeout(t);
+      const timer = setTimeout(() => {
+        setPop(true);
+        setTimeout(() => setPop(false), 420);
+      }, 0);
+      return () => clearTimeout(timer);
     }
     prevCount.current = count;
   }, [count]);
+
+  // Handle logout
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate("/", { replace: true });
+  };
 
   return (
     <header className="site-header">
@@ -77,20 +85,33 @@ export default function Header() {
           <div className="account-section">
             {user ? (
               <div className="account-dropdown">
-                <button className="account-btn action-item">
+                <button className="account-btn action-item" title="Account menu">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="#666" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                   </svg>
                   <span>Account</span>
                 </button>
                 <div className="dropdown-menu">
-                  <Link to="/profile">My Profile</Link>
-                  <Link to="/orders">My Orders</Link>
+                  <Link to="/profile" className="dropdown-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21M16 7C16 9.20914 14.2091 11 12 11C9.79086 11 8 9.20914 8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    <span>My Profile</span>
+                  </Link>
+                  <Link to="/orders" className="dropdown-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M9 2L6.46447 4.53553C5.42705 5.57295 5 6.09109 5 7V19C5 20.1046 5.89543 21 7 21H17C18.1046 21 19 20.1046 19 19V7C19 6.09109 18.573 5.57295 17.5355 4.53553L15 2M9 2H15M9 2L7 4M15 2L17 4M9 6H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    <span>My Orders</span>
+                  </Link>
                   <button
-                    className="logout-option"
-                    onClick={() => dispatch(logout())}
+                    className="dropdown-item logout-option"
+                    onClick={handleLogout}
                   >
-                    Logout
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M9 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H9M16 17L21 12M21 12L16 7M21 12H9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                    <span>Logout</span>
                   </button>
                 </div>
               </div>

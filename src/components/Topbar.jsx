@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import "./css/Topbar.css";
 
 /*
@@ -15,8 +15,10 @@ const RIGHT_ITEMS = [
 ];
 
 export default function TopBanner() {
+  const [isHoveringItem, setIsHoveringItem] = useState(false);
+
   return (
-    <div className="top-banner">
+    <div className={`top-banner ${isHoveringItem ? 'item-hovered' : ''}`}>
       {/* LEFT: marquee (vertical, left-aligned) */}
       <div className="marquee-wrap">
         <div className="vertical-marquee" aria-hidden="false">
@@ -31,7 +33,13 @@ export default function TopBanner() {
       <div className="topbar-actions" aria-label="Top actions">
         {RIGHT_ITEMS.map((it, idx) => (
           <React.Fragment key={it.key}>
-            <div className="action-item" role="button" tabIndex={0}>
+            <div
+              className="action-item"
+              role="button"
+              tabIndex={0}
+              onMouseEnter={() => setIsHoveringItem(true)}
+              onMouseLeave={() => setIsHoveringItem(false)}
+            >
               <span className="material-icons action-icon" aria-hidden="true">{it.icon}</span>
               <span className="action-label">{it.label}</span>
             </div>

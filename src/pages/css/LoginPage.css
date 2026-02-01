@@ -1,561 +1,634 @@
-/* LoginPage.css - Exact Nykaa-style login page */
+/* Professional Modern Login Page */
 :root {
-  --nykaa-pink: #fc2779;
-  --nykaa-pink-hover: #e0226a;
-  --nykaa-pink-light: rgba(252, 39, 121, 0.1);
-
-  --nykaa-gray-50: #f9fafb;
-  --nykaa-gray-100: #f3f4f6;
-  --nykaa-gray-200: #e5e7eb;
-  --nykaa-gray-300: #d1d5db;
-  --nykaa-gray-400: #9ca3af;
-  --nykaa-gray-500: #6b7280;
-  --nykaa-gray-600: #4b5563;
-  --nykaa-gray-700: #374151;
-  --nykaa-gray-800: #1f2937;
-  --nykaa-gray-900: #111827;
-  --nykaa-white: #ffffff;
-  --nykaa-black: #000000;
+  --primary-pink: #fc2779;
+  --primary-pink-dark: #e0226a;
+  --primary-pink-light: rgba(252, 39, 121, 0.08);
+  
+  --neutral-50: #f9fafb;
+  --neutral-100: #f3f4f6;
+  --neutral-200: #e5e7eb;
+  --neutral-300: #d1d5db;
+  --neutral-400: #9ca3af;
+  --neutral-500: #6b7280;
+  --neutral-600: #4b5563;
+  --neutral-700: #374151;
+  --neutral-800: #1f2937;
+  --neutral-900: #111827;
+  
+  --white: #ffffff;
+  --black: #000000;
+  --error: #dc2626;
+  --success: #16a34a;
 }
 
-/* Page Container - Clean white background like Nykaa */
-.login-page {
-  min-height: 100vh;
-  background: var(--nykaa-white);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Login Card - Exact Nykaa styling */
-.login-card {
+html, body {
+  height: 100%;
   width: 100%;
-  max-width: 400px;
-  background: var(--nykaa-white);
-  border: none;
-  border-radius: 0;
-  box-shadow: none;
+  margin: 0;
   padding: 0;
 }
 
-/* Title - Exact Nykaa typography */
-.login-card h2 {
-  font-size: 24px;
-  font-weight: 500;
-  color: var(--nykaa-gray-900);
-  text-align: center;
-  margin: 0 0 32px 0;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+/* Main Page Container */
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  background: linear-gradient(135deg, var(--white) 0%, var(--neutral-50) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 }
 
-/* Input Fields - Ultra Professional Nykaa Style */
+/* Login Wrapper - Two Column Layout */
+.login-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  background: var(--white);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+/* Branding Section */
+.login-branding {
+  background: linear-gradient(135deg, #1a1f3a 0%, #2d3561 100%);
+  color: var(--white);
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.login-branding::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 500px;
+  height: 500px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(20px); }
+}
+
+.brand-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-logo {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 30px auto;
+  object-fit: contain;
+  display: block;
+}
+
+.brand-title {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  line-height: 1.3;
+}
+
+.brand-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  opacity: 0.95;
+  line-height: 1.6;
+  max-width: 280px;
+}
+
+/* Login Container */
+.login-container {
+  padding: 40px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow-y: auto;
+  max-height: 100%;
+}
+
+/* Login Form */
+.login-form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-header {
+  margin-bottom: 30px;
+  text-align: center;
+  width: 100%;
+}
+
+.login-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--neutral-900);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.login-subtitle {
+  font-size: 14px;
+  color: var(--neutral-500);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Error Alert */
+.error-alert {
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid var(--error);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  color: var(--error);
+  font-size: 14px;
+  font-weight: 500;
+  width: 100%;
+  text-align: center;
+}
+
+/* Form Group */
+.form-group {
+  margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  align-items: center;
+}
+
+.form-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--neutral-700);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Input Fields */
 .login-input {
   width: 100%;
-  padding: 18px 20px;
-  border: 2px solid var(--nykaa-gray-200);
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 500;
-  background: linear-gradient(135deg, var(--nykaa-white) 0%, #fefefe 100%);
-  color: var(--nykaa-gray-900);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  margin-bottom: 20px;
-  box-sizing: border-box;
+  padding: 14px 16px;
+  font-size: 15px;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--black);
+  transition: all 0.3s ease;
   outline: none;
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    0 1px 3px rgba(0, 0, 0, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-  position: relative;
-}
-
-.login-input:focus {
-  border-color: var(--nykaa-pink);
-  box-shadow:
-    0 0 0 4px rgba(252, 39, 121, 0.15),
-    0 4px 16px rgba(252, 39, 121, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  background: var(--nykaa-white);
-  transform: translateY(-1px);
-}
-
-.login-input:hover {
-  border-color: var(--nykaa-gray-400);
-  box-shadow:
-    0 3px 12px rgba(0, 0, 0, 0.12),
-    0 1px 4px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  transform: translateY(-0.5px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
 }
 
 .login-input::placeholder {
-  color: var(--nykaa-gray-400);
+  color: var(--neutral-400);
   font-weight: 400;
-  opacity: 0.7;
-  transition: all 0.2s ease;
 }
 
-.login-input:focus::placeholder {
-  color: var(--nykaa-gray-300);
-  opacity: 0.5;
-  transform: translateX(2px);
+.login-input:hover {
+  border-color: var(--neutral-400);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 }
 
-/* Input validation states */
-.login-card input:invalid {
-  border-color: #ef4444;
+.login-input:focus {
+  border-color: var(--primary-pink);
+  box-shadow: 0 0 0 3px var(--primary-pink-light), 0 4px 12px rgba(252, 39, 121, 0.15);
+  background: var(--white);
+  color: var(--black);
 }
 
-.login-card input:valid {
-  border-color: var(--nykaa-gray-300);
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px var(--white) inset !important;
+  -webkit-text-fill-color: var(--black) !important;
+  color: var(--black) !important;
 }
 
-/* Admin Checkbox - Professional Nykaa style */
+.login-input.input-error {
+  border-color: var(--error);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+.login-input:disabled {
+  background-color: var(--neutral-100);
+  color: var(--neutral-400);
+  cursor: not-allowed;
+}
+
+/* Error Text */
+.error-text {
+  font-size: 12px;
+  color: var(--error);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* Form Options */
+.form-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Admin Checkbox */
 .admin-checkbox {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  gap: 10px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
   font-size: 14px;
-  color: var(--nykaa-gray-700);
-  cursor: pointer;
-  user-select: none;
+  color: var(--neutral-700);
   font-weight: 500;
-  padding: 16px 20px;
-  border: 2px solid var(--nykaa-gray-200);
-  border-radius: 12px;
-  background: linear-gradient(135deg, var(--nykaa-white) 0%, #fefefe 100%);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    0 1px 3px rgba(0, 0, 0, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  width: 100%;
-  box-sizing: border-box;
-  justify-content: flex-start;
-}
-
-.admin-checkbox:hover {
-  border-color: var(--nykaa-gray-400);
-  box-shadow:
-    0 3px 12px rgba(0, 0, 0, 0.12),
-    0 1px 4px rgba(0, 0, 0, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  transform: translateY(-1px);
-}
-
-.admin-checkbox input[type="checkbox"] {
-  width: 20px;
-  height: 20px;
-  cursor: pointer;
-  border-radius: 6px;
-  flex-shrink: 0;
-}
-
-/* Custom checkbox styling for better appearance */
-.admin-row input[type="checkbox"] {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  border: 2px solid var(--nykaa-gray-300);
-  border-radius: 4px;
-  background: var(--nykaa-white);
-  cursor: pointer;
-  position: relative;
   transition: all 0.2s ease;
 }
 
-/* Admin checkbox input with different font and styling */
+.admin-checkbox:hover {
+  color: var(--primary-pink);
+}
+
 .admin-checkbox-input {
-  font-family: 'Courier New', monospace;
-  font-weight: bold;
-  font-size: 14px;
-  color: var(--nykaa-pink);
-  border: 2px solid var(--nykaa-pink);
-  border-radius: 6px;
-  background: linear-gradient(135deg, var(--nykaa-white) 0%, var(--nykaa-pink-light) 100%);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 18px;
+  height: 18px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  border: 2px solid var(--neutral-300);
+  border-radius: 5px;
+  background: var(--white);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
 }
 
 .admin-checkbox-input:hover {
-  border-color: var(--nykaa-pink-hover);
-  box-shadow: 0 0 0 3px rgba(252, 39, 121, 0.2);
+  border-color: var(--primary-pink);
+  box-shadow: 0 0 0 3px var(--primary-pink-light);
 }
 
 .admin-checkbox-input:checked {
-  background: var(--nykaa-pink);
-  border-color: var(--nykaa-pink);
+  background: var(--primary-pink);
+  border-color: var(--primary-pink);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 11-1.06-1.06l7.25-7.25a.75.75 0 011.06 0z'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
 }
 
-.admin-checkbox-input:checked::after {
-  content: '✓';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: var(--nykaa-white);
-  font-size: 12px;
-  font-weight: bold;
-  font-family: 'Courier New', monospace;
+.checkbox-label {
+  user-select: none;
 }
 
-.admin-row input[type="checkbox"]:checked {
-  background: var(--nykaa-pink);
-  border-color: var(--nykaa-pink);
+.checkmark {
+  display: none;
 }
 
-.admin-row input[type="checkbox"]:checked::after {
-  content: '✓';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: var(--nykaa-white);
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.admin-row input[type="checkbox"]:hover {
-  border-color: var(--nykaa-gray-400);
-}
-
-.admin-row input[type="checkbox"]:focus {
-  outline: 2px solid var(--nykaa-pink);
-  outline-offset: 2px;
-}
-
-/* Submit Button - Exact Nykaa pink */
-.login-card .btn {
-  width: 100%;
-  padding: 16px;
-  background: var(--nykaa-pink);
-  color: var(--nykaa-white);
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-  outline: none;
-  margin-bottom: 24px;
-}
-
-.login-card .btn:hover {
-  background: var(--nykaa-pink-hover);
-}
-
-.login-card .btn:active {
-  background: var(--nykaa-pink);
-}
-
-/* Loading State */
-.login-card .btn.loading {
-  pointer-events: none;
-  position: relative;
-}
-
-.login-card .btn.loading::after {
-  content: '';
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  margin: auto;
-  border: 2px solid transparent;
-  border-top-color: var(--nykaa-white);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-}
-
-/* Additional Links - Nykaa footer style */
-.login-links {
-  text-align: center;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--nykaa-gray-200);
-}
-
-.login-links a {
-  color: var(--nykaa-pink);
-  text-decoration: none;
+/* Forgot Password Link */
+.forgot-password-link {
   font-size: 14px;
+  color: var(--primary-pink);
+  text-decoration: none;
   font-weight: 500;
-  transition: color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.login-links a:hover {
-  color: var(--nykaa-pink-hover);
+.forgot-password-link:hover {
+  color: var(--primary-pink-dark);
   text-decoration: underline;
 }
 
-.login-links .divider {
-  margin: 0 8px;
-  color: var(--nykaa-gray-400);
-}
-
-/* Social Login Section - Nykaa style */
-.social-login {
-  margin-top: 32px;
-  text-align: center;
-}
-
-.social-login .divider {
-  position: relative;
-  margin: 24px 0;
-  color: var(--nykaa-gray-500);
-  font-size: 14px;
-  font-weight: 400;
-}
-
-.social-login .divider::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: var(--nykaa-gray-200);
-  z-index: 0;
-}
-
-.social-login .divider span {
-  background: var(--nykaa-white);
-  padding: 0 12px;
-  position: relative;
-  z-index: 1;
-}
-
-.social-btn {
+/* Login Button */
+.login-button {
   width: 100%;
   padding: 14px 16px;
-  border: 1px solid var(--nykaa-gray-300);
-  border-radius: 8px;
-  background: var(--nykaa-white);
-  color: var(--nykaa-gray-700);
-  font-size: 14px;
-  font-weight: 500;
+  background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-pink-dark) 100%);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
   cursor: pointer;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-  margin-bottom: 12px;
+  transition: all 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  box-shadow: 0 4px 15px rgba(252, 39, 121, 0.3);
+  margin-bottom: 18px;
 }
 
-.social-btn:hover {
-  border-color: var(--nykaa-gray-400);
-  background: var(--nykaa-gray-50);
+.login-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(252, 39, 121, 0.4);
 }
 
-.social-btn.google {
+.login-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Loading Spinner */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Divider Section */
+.divider-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--neutral-300);
+}
+
+.divider-text {
+  font-size: 12px;
+  color: var(--neutral-500);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Social Login */
+.social-login {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  width: 100%;
+}
+
+.social-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1.5px solid var(--neutral-300);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--neutral-700);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-btn:hover:not(:disabled) {
+  border-color: var(--neutral-400);
+  background: var(--neutral-50);
+  transform: translateY(-1px);
+}
+
+.social-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.google-btn:hover {
   border-color: #4285f4;
   color: #4285f4;
-}
-
-.social-btn.google:hover {
   background: rgba(66, 133, 244, 0.05);
-  border-color: #4285f4;
 }
 
-.social-btn.facebook {
+.facebook-btn:hover {
   border-color: #1877f2;
   color: #1877f2;
-}
-
-.social-btn.facebook:hover {
   background: rgba(24, 119, 242, 0.05);
-  border-color: #1877f2;
 }
 
-/* Responsive Design - Nykaa breakpoints */
+/* Signup Section */
+.signup-section {
+  text-align: center;
+  border-top: 1px solid var(--neutral-200);
+  padding-top: 18px;
+  width: 100%;
+}
 
-/* Tablet */
+.signup-text {
+  font-size: 14px;
+  color: var(--neutral-600);
+  font-weight: 400;
+}
+
+.signup-link {
+  color: var(--primary-pink);
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.signup-link:hover {
+  color: var(--primary-pink-dark);
+  text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .login-branding {
+    padding: 40px 30px;
+  }
+
+  .login-container {
+    padding: 40px 30px;
+  }
+
+  .brand-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .brand-title {
+    font-size: 28px;
+  }
+}
+
 @media (max-width: 768px) {
-  .login-page {
-    padding: 20px;
+  .login-wrapper {
+    grid-template-columns: 1fr;
   }
 
-  .login-card h2 {
-    font-size: 22px;
-    margin-bottom: 28px;
+  .login-branding {
+    display: none;
+  }
+
+  .login-container {
+    padding: 40px 30px;
+  }
+
+  .login-form {
+    max-width: 100%;
   }
 }
 
-/* Mobile */
 @media (max-width: 480px) {
+  .login-wrapper {
+    border-radius: 0;
+  }
+
   .login-page {
-    padding: 16px;
+    padding: 0;
   }
 
-  .login-card h2 {
-    font-size: 20px;
-    margin-bottom: 24px;
+  .login-container {
+    padding: 30px 20px;
+    min-height: 100vh;
+    justify-content: flex-start;
+    padding-top: 60px;
   }
 
-  .login-card input[type="text"],
-  .login-card input[type="email"],
-  .login-card input[type="password"] {
-    padding: 14px 16px;
-    font-size: 16px; /* Prevent zoom on iOS */
-    margin-bottom: 12px;
+  .login-form {
+    max-width: 100%;
   }
 
-  .admin-row {
-    font-size: 13px;
-    margin-bottom: 20px;
+  .form-header {
+    margin-bottom: 30px;
   }
 
-  .login-card .btn {
-    padding: 14px 16px;
-    font-size: 15px;
-    margin-bottom: 20px;
+  .login-title {
+    font-size: 24px;
   }
 
-  .login-links {
-    margin-top: 12px;
-    padding-top: 12px;
+  .login-input {
+    padding: 12px 14px;
+    font-size: 16px;
   }
 
-  .social-login {
-    margin-top: 24px;
+  .login-button {
+    padding: 12px 14px;
+    font-size: 14px;
   }
 }
 
-/* Touch Devices */
-@media (hover: none) and (pointer: coarse) {
-  .login-card .btn:hover {
-    background: var(--nykaa-pink);
-  }
-
-  .social-btn:hover {
-    border-color: var(--nykaa-gray-300);
-    background: var(--nykaa-white);
-  }
-
-  .login-card input:focus {
-    border-color: var(--nykaa-pink);
-  }
-}
-
-/* High contrast mode */
-@media (prefers-contrast: high) {
-  .login-card input {
-    border: 2px solid var(--nykaa-black);
-  }
-
-  .login-card .btn {
-    border: 2px solid var(--nykaa-black);
-  }
-
-  .login-card h2 {
-    color: var(--nykaa-black);
-  }
-
-  .admin-row {
-    color: var(--nykaa-black);
-  }
-
-  .login-links a {
-    color: var(--nykaa-black);
-  }
-}
-
-/* Reduced motion */
+/* Accessibility */
 @media (prefers-reduced-motion: reduce) {
-  .login-card input,
-  .login-card .btn,
-  .social-btn,
-  .login-links a {
-    transition: none;
-  }
-
-  .login-card .btn.loading::after {
-    animation: none;
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 
-/* Dark mode support */
+/* High Contrast Mode */
+@media (prefers-contrast: high) {
+  .login-input {
+    border-width: 2px;
+  }
+
+  .login-button {
+    border: 2px solid var(--neutral-900);
+  }
+}
+
+/* Dark Mode */
 @media (prefers-color-scheme: dark) {
   .login-page {
-    background: var(--nykaa-gray-900);
+    background: linear-gradient(135deg, var(--neutral-900) 0%, var(--neutral-800) 100%);
   }
 
-  .login-card h2 {
-    color: var(--nykaa-white);
+  .login-wrapper {
+    background: var(--neutral-800);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
   }
 
-  .login-card input {
-    background: var(--nykaa-gray-700);
-    border-color: var(--nykaa-gray-600);
-    color: var(--nykaa-white);
+  .login-title {
+    color: var(--white);
   }
 
-  .login-card input::placeholder {
-    color: var(--nykaa-gray-400);
+  .login-subtitle {
+    color: var(--neutral-400);
   }
 
-  .admin-row {
-    color: var(--nykaa-gray-300);
+  .login-input {
+    background: var(--neutral-700);
+    border-color: var(--neutral-600);
+    color: var(--white);
+  }
+
+  .login-input::placeholder {
+    color: var(--neutral-500);
   }
 
   .social-btn {
-    background: var(--nykaa-gray-800);
-    border-color: var(--nykaa-gray-600);
-    color: var(--nykaa-gray-300);
+    background: var(--neutral-700);
+    border-color: var(--neutral-600);
+    color: var(--neutral-300);
   }
 
-  .login-links {
-    border-color: var(--nykaa-gray-700);
-  }
-}
-
-/* Print styles */
-@media print {
-  .login-page {
-    background: var(--nykaa-white);
+  .divider-line {
+    background: var(--neutral-600);
   }
 
-  .login-card .btn,
-  .social-btn {
-    display: none;
-  }
-
-  .login-links {
-    display: none;
+  .signup-section {
+    border-color: var(--neutral-700);
   }
 }
-
-/* Animations */
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* Focus visible for better accessibility */
-.login-card input:focus-visible,
-.login-card .btn:focus-visible,
-.admin-row input:focus-visible,
-.social-btn:focus-visible {
-  outline: 2px solid var(--nykaa-pink);
+/* Focus Visible for Accessibility */
+.login-input:focus-visible,
+.login-button:focus-visible,
+.social-btn:focus-visible,
+.signup-link:focus-visible {
+  outline: 2px solid var(--primary-pink);
   outline-offset: 2px;
-}
-
-/* Error states */
-.login-card input.error {
-  border-color: #ef4444;
-  box-shadow: none;
-}
-
-.error-message {
-  color: #ef4444;
-  font-size: 14px;
-  margin-top: -12px;
-  margin-bottom: 16px;
-  display: block;
 }

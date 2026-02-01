@@ -2,8 +2,8 @@
 :root {
   --header-h: 86px;
   --header-h-mobile: 70px;
-  --logo-h: 48px;
-  --logo-h-mobile: 36px;
+  --logo-h: 40px; /* Smaller default logo height */
+  --logo-h-mobile: 32px;
   --nav-gap: 30px;
   --search-w: 560px;
   --search-w-tablet: 380px;
@@ -29,16 +29,24 @@
   gap: 4px;
   padding: 8px;
   border-radius: 8px;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
   text-decoration: none;
   color: #333;
   font-size: 12px;
   font-weight: 500;
   position: relative;
+  cursor: pointer;
+  border: none;
+  background: none;
 }
 
 .action-item:hover {
   background-color: #f8f8f8;
+  transform: translateY(-2px);
+}
+
+.action-item:active {
+  transform: translateY(0);
 }
 
 .action-item span {
@@ -49,6 +57,8 @@
 /* Account dropdown */
 .account-dropdown {
   position: relative;
+  overflow: visible;
+  display: inline-block; /* keep dropdown anchored to the account control only */
 }
 
 .account-btn {
@@ -61,56 +71,107 @@
   gap: 4px;
   padding: 8px;
   border-radius: 8px;
-  transition: background-color 0.2s ease;
+  transition: all 0.2s ease;
 }
 
 .account-btn:hover {
   background-color: #f8f8f8;
+  transform: translateY(-2px);
+}
+
+.account-btn:active {
+  transform: translateY(0);
 }
 
 .dropdown-menu {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 12px);
   right: 0;
   background: white;
   border: 1px solid #e0e0e0;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-  min-width: 150px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  /* let the menu shrink to its content while remaining robust across browsers */
+  width: auto;
+  min-width: -webkit-max-content;
+  min-width: -moz-max-content;
+  min-width: max-content;
   z-index: 1000;
+  overflow: hidden;
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  margin: 0;
+  list-style: none;
   display: none;
+  backdrop-filter: blur(10px);
+  padding: 6px; /* reduce container padding so items occupy less space */
+  box-sizing: border-box;
 }
 
 .account-dropdown:hover .dropdown-menu {
-  display: block;
+  display: flex;
+  flex-direction: column;
 }
 
-.dropdown-menu a,
-.dropdown-menu button {
-  display: block;
-  width: 100%;
-  padding: 12px 16px;
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
   text-decoration: none;
   color: #333;
   background: none;
   border: none;
   text-align: left;
   cursor: pointer;
-  font-size: 14px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  white-space: nowrap;
 }
 
-.dropdown-menu a:hover,
-.dropdown-menu button:hover {
+.dropdown-item svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+  width: 16px;
+  height: 16px;
+}
+
+.dropdown-item:hover {
   background-color: #f8f8f8;
+  padding-left: 24px;
+}
+
+.dropdown-item:hover svg {
+  opacity: 1;
+}
+
+.dropdown-item:first-child {
+  border-radius: 12px 12px 0 0;
 }
 
 .logout-option {
   color: #dc3545;
-  font-weight: 500;
+  font-weight: 600;
+  border-top: 1px solid #f0f0f0;
+  border-radius: 0 0 12px 12px;
+  margin-top: 4px;
 }
 
 .logout-option:hover {
-  background-color: #ffebee;
+  background-color: #ffebee !important;
   color: #b71c1c;
 }
 
@@ -140,6 +201,15 @@
 /* Wishlist button */
 .wishlist-btn {
   position: relative;
+  transition: all 0.2s ease;
+}
+
+.wishlist-btn:hover {
+  transform: translateY(-2px);
+}
+
+.wishlist-btn:active {
+  transform: translateY(0);
 }
 
 .wishlist-count {
@@ -157,6 +227,11 @@
   display: inline-grid;
   place-items: center;
   box-shadow: 0 6px 18px rgba(252, 39, 121, 0.3);
+  transition: transform 0.2s ease;
+}
+
+.wishlist-btn:hover .wishlist-count {
+  transform: scale(1.1);
 }
 
 /* Cart pop animation */
@@ -178,6 +253,7 @@
   background: #fff;
   border-bottom: 1px solid rgba(0,0,0,0.06);
   box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  overflow: visible;
 }
 
 .site-header-inner {
@@ -189,6 +265,7 @@
   margin: 0 auto;
   padding: 0 var(--page-pad);
   box-sizing: border-box;
+  overflow: visible;
 }
 
 /* Logo */
@@ -302,6 +379,7 @@
   margin-left: auto;
   flex-shrink: 0;
   padding-left: 20px;
+  overflow: visible;
 }
 
 .signin-btn {
@@ -341,16 +419,21 @@
   border: 1px solid rgba(0,0,0,0.06);
   background: #fff;
   cursor: pointer;
-  transition: transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms;
+  transition: all 0.22s cubic-bezier(.2,.9,.2,1);
 }
 
 .cart-btn:focus {
-  outline: 3px solid rgba(255,43,140,0.12);
+  outline: 3px solid rgba(252, 39, 121, 0.12);
 }
 
 .cart-btn:hover {
   border-color: var(--primary-pink);
   box-shadow: 0 4px 12px rgba(252, 39, 121, 0.1);
+  transform: translateY(-2px);
+}
+
+.cart-btn:active {
+  transform: translateY(0);
 }
 
 /* Cart Pop Animation */
@@ -385,15 +468,19 @@
   height: 18px;
   padding: 0 6px;
   border-radius: 999px;
-  background: var(--signin-bg);
+  background: var(--primary-pink);
   color: #fff;
   font-size: 12px;
   font-weight: 800;
   display: inline-grid;
   place-items: center;
-  box-shadow: 0 6px 18px rgba(255,43,140,0.12);
+  box-shadow: 0 6px 18px rgba(252, 39, 121, 0.3);
   transform-origin: center;
-  transition: transform 180ms ease;
+  transition: transform 0.2s ease;
+}
+
+.cart-btn:hover .cart-count {
+  transform: scale(1.1);
 }
 
 .cart-btn.pop .cart-count {
@@ -544,4 +631,60 @@
     width: 18px;
     height: 18px;
   }
+}
+
+/* Extra Small Mobile Styles */
+@media (max-width: 360px) {
+  :root {
+    --logo-h: 28px; /* Even smaller logo for very small screens */
+  }
+
+  .site-header-inner {
+    gap: 6px;
+    padding: 0 10px;
+  }
+
+  .search-box {
+    width: 120px;
+  }
+
+  .header-actions {
+    gap: 4px;
+  }
+
+  .signin-btn {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .cart-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cart-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .action-item {
+    padding: 4px;
+    font-size: 10px;
+  }
+
+  .action-item span {
+    font-size: 9px;
+  }
+}
+
+/* Ensure header/account dropdown wins over other global dropdown rules */
+.site-header .account-dropdown .dropdown-menu {
+  /* force shrink-to-content and prevent wider global max-widths */
+  width: auto !important;
+  min-width: -webkit-max-content !important;
+  min-width: -moz-max-content !important;
+  min-width: max-content !important;
+  max-width: none !important;
+  left: auto !important;
+  right: 0 !important;
 }
