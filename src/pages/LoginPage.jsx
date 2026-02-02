@@ -48,7 +48,7 @@ export default function LoginPage() {
       };
 
       await dispatch(login(userData));
-      navigate("/home", { replace: true });
+      navigate("/home");
     } catch (error) {
       console.error("Login failed:", error);
       setErrors({ submit: "Invalid email or password. Please try again." });

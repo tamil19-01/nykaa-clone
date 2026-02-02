@@ -38,7 +38,7 @@ export default function Header() {
   // Handle logout
   const handleLogout = () => {
     dispatch(logout());
-    navigate("/", { replace: true });
+    navigate("/");
   };
 
   return (
