@@ -266,6 +266,7 @@
   padding: 0 var(--page-pad);
   box-sizing: border-box;
   overflow: visible;
+  flex-wrap: wrap;
 }
 
 /* Logo */

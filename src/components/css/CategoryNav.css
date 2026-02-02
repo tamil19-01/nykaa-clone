@@ -14,6 +14,7 @@ y.category-nav {
   gap: 0;
   padding: 0 var(--page-pad);
   overflow: visible;
+  flex-wrap: wrap;
 }
 
 

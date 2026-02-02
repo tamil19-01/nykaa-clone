@@ -1,5 +1,5 @@
 // src/components/Header.jsx
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../features/auth/authSlice";
@@ -46,9 +46,9 @@ export default function Header() {
       <div className="site-header-inner container">
         {/* LOGO */}
         <div className="branding">
-          <Link to="/" className="logo-link">
+          <Link to="/home" className="logo-link">
             <img
-              src="https://logos-world.net/wp-content/uploads/2021/02/Nykaa-Logo.png"
+              src="/nykaa-logo.png"
               alt="Nykaa Logo"
               className="logo-img"
             />
