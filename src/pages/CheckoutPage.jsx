@@ -129,117 +129,134 @@ export default function CheckoutPage() {
         <div className="checkout-left">
           {/* Delivery Address */}
           <div className="checkout-section">
-            <h3>Delivery Address</h3>
+            <div className="section-header">
+              <div className="section-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 10C20 16 12 22 12 22C12 22 4 16 4 10C4 5.58172 7.58172 2 12 2C16.4183 2 20 5.58172 20 10Z" stroke="currentColor" strokeWidth="2"/>
+                  <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2"/>
+                </svg>
+              </div>
+              <h3>Delivery Address</h3>
+            </div>
+
             <div className="address-form">
-              <div className="form-row">
-                <div className="form-group">
-                  <label htmlFor="fullName">Full Name *</label>
-                  <input
-                    type="text"
-                    id="fullName"
-                    name="fullName"
-                    value={formData.fullName}
-                    onChange={handleInputChange}
-                    className={errors.fullName ? "error" : ""}
-                    placeholder="Enter your full name"
-                  />
-                  {errors.fullName && <span className="error-text">{errors.fullName}</span>}
+              {/* Contact Information */}
+              <div className="form-section">
+                <h4 className="form-section-title">Contact Information</h4>
+                <div className="form-row">
+                  <div className="form-group">
+                    <label htmlFor="fullName">Full Name *</label>
+                    <input
+                      type="text"
+                      id="fullName"
+                      name="fullName"
+                      value={formData.fullName}
+                      onChange={handleInputChange}
+                      className={errors.fullName ? "error" : ""}
+                      placeholder="Enter your full name"
+                    />
+                    {errors.fullName && <span className="error-text">{errors.fullName}</span>}
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="phone">Phone Number *</label>
+                    <input
+                      type="tel"
+                      id="phone"
+                      name="phone"
+                      value={formData.phone}
+                      onChange={handleInputChange}
+                      className={errors.phone ? "error" : ""}
+                      placeholder="Enter 10-digit mobile number"
+                    />
+                    {errors.phone && <span className="error-text">{errors.phone}</span>}
+                  </div>
                 </div>
+
                 <div className="form-group">
-                  <label htmlFor="phone">Phone Number *</label>
+                  <label htmlFor="email">Email Address *</label>
                   <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={formData.email}
                     onChange={handleInputChange}
-                    className={errors.phone ? "error" : ""}
-                    placeholder="Enter 10-digit mobile number"
+                    className={errors.email ? "error" : ""}
+                    placeholder="Enter your email address"
                   />
-                  {errors.phone && <span className="error-text">{errors.phone}</span>}
+                  {errors.email && <span className="error-text">{errors.email}</span>}
                 </div>
               </div>
 
-              <div className="form-group">
-                <label htmlFor="email">Email Address *</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  className={errors.email ? "error" : ""}
-                  placeholder="Enter your email address"
-                />
-                {errors.email && <span className="error-text">{errors.email}</span>}
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="address">Address *</label>
-                <textarea
-                  id="address"
-                  name="address"
-                  value={formData.address}
-                  onChange={handleInputChange}
-                  className={errors.address ? "error" : ""}
-                  placeholder="Enter your complete address"
-                  rows="3"
-                />
-                {errors.address && <span className="error-text">{errors.address}</span>}
-              </div>
-
-              <div className="form-row">
+              {/* Address Details */}
+              <div className="form-section">
+                <h4 className="form-section-title">Address Details</h4>
                 <div className="form-group">
-                  <label htmlFor="city">City *</label>
+                  <label htmlFor="address">Address *</label>
+                  <textarea
+                    id="address"
+                    name="address"
+                    value={formData.address}
+                    onChange={handleInputChange}
+                    className={errors.address ? "error" : ""}
+                    placeholder="House/Flat No., Building Name, Street Name"
+                    rows="3"
+                  />
+                  {errors.address && <span className="error-text">{errors.address}</span>}
+                </div>
+
+                <div className="form-row address-row">
+                  <div className="form-group">
+                    <label htmlFor="city">City *</label>
+                    <input
+                      type="text"
+                      id="city"
+                      name="city"
+                      value={formData.city}
+                      onChange={handleInputChange}
+                      className={errors.city ? "error" : ""}
+                      placeholder="Enter city"
+                    />
+                    {errors.city && <span className="error-text">{errors.city}</span>}
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="state">State *</label>
+                    <input
+                      type="text"
+                      id="state"
+                      name="state"
+                      value={formData.state}
+                      onChange={handleInputChange}
+                      className={errors.state ? "error" : ""}
+                      placeholder="Enter state"
+                    />
+                    {errors.state && <span className="error-text">{errors.state}</span>}
+                  </div>
+                  <div className="form-group">
+                    <label htmlFor="pincode">Pincode *</label>
+                    <input
+                      type="text"
+                      id="pincode"
+                      name="pincode"
+                      value={formData.pincode}
+                      onChange={handleInputChange}
+                      className={errors.pincode ? "error" : ""}
+                      placeholder="Enter pincode"
+                    />
+                    {errors.pincode && <span className="error-text">{errors.pincode}</span>}
+                  </div>
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="landmark">Landmark (Optional)</label>
                   <input
                     type="text"
-                    id="city"
-                    name="city"
-                    value={formData.city}
+                    id="landmark"
+                    name="landmark"
+                    value={formData.landmark}
                     onChange={handleInputChange}
-                    className={errors.city ? "error" : ""}
-                    placeholder="Enter city"
+                    placeholder="Nearby landmark or area"
                   />
-                  {errors.city && <span className="error-text">{errors.city}</span>}
                 </div>
-                <div className="form-group">
-                  <label htmlFor="state">State *</label>
-                  <input
-                    type="text"
-                    id="state"
-                    name="state"
-                    value={formData.state}
-                    onChange={handleInputChange}
-                    className={errors.state ? "error" : ""}
-                    placeholder="Enter state"
-                  />
-                  {errors.state && <span className="error-text">{errors.state}</span>}
-                </div>
-                <div className="form-group">
-                  <label htmlFor="pincode">Pincode *</label>
-                  <input
-                    type="text"
-                    id="pincode"
-                    name="pincode"
-                    value={formData.pincode}
-                    onChange={handleInputChange}
-                    className={errors.pincode ? "error" : ""}
-                    placeholder="Enter pincode"
-                  />
-                  {errors.pincode && <span className="error-text">{errors.pincode}</span>}
-                </div>
-              </div>
-
-              <div className="form-group">
-                <label htmlFor="landmark">Landmark (Optional)</label>
-                <input
-                  type="text"
-                  id="landmark"
-                  name="landmark"
-                  value={formData.landmark}
-                  onChange={handleInputChange}
-                  placeholder="Enter nearby landmark"
-                />
               </div>
             </div>
           </div>
